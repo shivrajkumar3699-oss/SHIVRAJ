@@ -20,6 +20,172 @@ const projects = [
   },
 ];
 
+function BenCamperArtwork({ withLighter = false }: { withLighter?: boolean }) {
+  return (
+    <>
+      <g className="storyWalkerLegs">
+        {/* Baggy Olive Cargo Pants */}
+        <path
+          d="M789 476 L833 476 L837 567 L813 568 L810 519 L806 568 L784 567 Z"
+          fill="#5d613e"
+          stroke="#191713"
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+        />
+        <path d="M810 495 L810 520 M787 559 L805 560 M814 560 L835 559" stroke="#24231d" strokeWidth="1.8" strokeLinecap="round" />
+        {/* Side Cargo Pocket */}
+        <path
+          d="M786 504 L798 506 L798 531 L785 529 Z"
+          fill="#525636"
+          stroke="#191713"
+          strokeWidth="1.9"
+          strokeLinejoin="round"
+        />
+        <path d="M786 510 L798 512" stroke="#191713" strokeWidth="1.7" />
+        {/* Black & White Sneakers */}
+        <path
+          d="M784 567 L805 567 L806 575 Q791 577 776 575 Q773 570 784 567 Z"
+          fill="#151719"
+          stroke="#0d0e10"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        <path d="M784 568 L798 568 L795 574 L782 574 Z" fill="#f3f5f6" />
+        <path
+          d="M813 567 L836 567 L846 573 Q848 577 834 577 L812 576 Z"
+          fill="#151719"
+          stroke="#0d0e10"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        <path d="M818 567 L834 567 L840 573 L821 574 Z" fill="#f3f5f6" />
+        <path d="M824 567 L827 573 M830 567 L833 573" stroke="#151719" strokeWidth="1.9" />
+      </g>
+
+      <g className="storyWalkerTorso">
+        {/* Right Arm (Viewer's Left) */}
+        <path
+          d="M788 411 L777 431 L775 466 L782 479 L786 467 L788 437"
+          fill="#efb88c"
+          stroke="#1c140f"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path d="M778 424 L789 431 L793 414 L786 406 Z" fill="#f3f5f6" stroke="#181614" strokeWidth="2.1" strokeLinejoin="round" />
+        <path d="M776 424 L789 432 L787 436 L774 428 Z" fill="#121315" />
+
+        {/* Left Arm + Omnitrix (Viewer's Right) */}
+        {withLighter ? (
+          <g className="storyWalkerRightArm">
+            <path
+              d="M832 414 L848 441 L863 455"
+              fill="none"
+              stroke="#efb88c"
+              strokeWidth="9.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M832 414 L848 441 L863 455"
+              fill="none"
+              stroke="#1c140f"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              opacity=".35"
+            />
+            <g transform="translate(843 438) rotate(-25)">
+              <rect x="-5" y="-7" width="10" height="14" rx="3" fill="#25292b" stroke="#111" strokeWidth="1.4" />
+              <rect x="-6.5" y="-2" width="13" height="4" rx="1.5" fill="#dfe5e8" />
+              <circle r="3.4" fill="#67f03b" />
+            </g>
+            <g className="storyLighter" transform="translate(866 456)">
+              <rect x="-4" y="-6" width="8" height="12" rx="1.5" fill="#d9dfe6" stroke="#394452" strokeWidth="1.5" />
+              <rect x="-3" y="-9" width="6" height="4" rx="1" fill="#8b98a6" />
+              <g className="storyLighterFlame">
+                <path d="M0 -10 Q-5 -16 0 -24 Q5 -16 0 -10 Z" fill="#ff9f2e" stroke="#ff5e1a" strokeWidth="1" />
+                <path d="M0 -11 Q-2.5 -15 0 -19 Q2.5 -15 0 -11 Z" fill="#fff4a8" />
+                <circle cx="0" cy="-16" r="10" fill="#ffd25e" opacity=".32" />
+              </g>
+            </g>
+          </g>
+        ) : (
+          <g>
+            <path
+              d="M830 412 L844 434 L846 466 L840 478 L835 466 L834 437"
+              fill="#efb88c"
+              stroke="#1c140f"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <g className="storyOmniWatch" transform="translate(842 453) rotate(-14)">
+              <rect x="-5.5" y="-8.5" width="11" height="17" rx="3.2" fill="#262a2c" stroke="#101213" strokeWidth="1.6" />
+              <rect x="-7" y="-3" width="14" height="6" rx="1.5" fill="#dce2e6" stroke="#101213" strokeWidth="1.2" />
+              <rect x="-5" y="-5" width="10" height="10" rx="2.5" fill="#181b1d" />
+              <circle r="3.4" fill="#67f03b" stroke="#b9ff9e" strokeWidth="1" />
+              <circle r="1.4" fill="#ecffde" />
+            </g>
+          </g>
+        )}
+
+        {/* White Ringer Tee + Center Black Stripe */}
+        <path
+          d="M789 405 Q811 399 833 405 L836 432 L833 477 Q811 482 789 477 L786 432 Z"
+          fill="#f3f5f6"
+          stroke="#181614"
+          strokeWidth="2.3"
+          strokeLinejoin="round"
+        />
+        <path d="M805 404 L817 404 L818 478 L804 478 Z" fill="#121315" />
+        <path d="M799 402 Q811 411 823 402" fill="none" stroke="#121315" strokeWidth="4.2" strokeLinecap="round" />
+        <path d="M829 406 L841 428 L830 434 L826 420 Z" fill="#f3f5f6" stroke="#181614" strokeWidth="2.1" strokeLinejoin="round" />
+        <path d="M830 431 L841 426 L843 430 L832 435 Z" fill="#121315" />
+        <path d="M792 465 L801 467 M821 462 L830 460" stroke="#9aa0a6" strokeWidth="1.4" strokeLinecap="round" />
+
+        {/* Neck & Head */}
+        <path d="M806 394 L816 394 L817 404 L805 404 Z" fill="#d9966b" stroke="#1c140f" strokeWidth="1.9" />
+        <path d="M795 376 L787 374 L792 384 Z" fill="#efb88c" stroke="#1c140f" strokeWidth="1.9" strokeLinejoin="round" />
+        <path
+          d="M795 374 Q794 395 812 398 Q828 396 829 378 Q829 364 812 364 Q795 364 795 374 Z"
+          fill="#efb88c"
+          stroke="#1c140f"
+          strokeWidth="2.2"
+        />
+        {/* Green Eyes, Brows & Determined Expression */}
+        <path d="M802 375 Q807 372 812 375 M817 375 Q822 372 827 374" fill="none" stroke="#1d130d" strokeWidth="2.2" strokeLinecap="round" />
+        <ellipse cx="807" cy="379" rx="3.4" ry="3.2" fill="#ffffff" stroke="#1c140f" strokeWidth="1.3" />
+        <ellipse cx="822" cy="379" rx="3.1" ry="3.1" fill="#ffffff" stroke="#1c140f" strokeWidth="1.3" />
+        <circle cx="807.5" cy="379" r="2.1" fill="#52bd39" />
+        <circle cx="822.5" cy="379" r="2.0" fill="#52bd39" />
+        <circle cx="807.5" cy="379" r="1.0" fill="#0d0f0d" />
+        <circle cx="822.5" cy="379" r="1.0" fill="#0d0f0d" />
+        <circle cx="806.5" cy="377.9" r=".7" fill="#ffffff" />
+        <circle cx="821.5" cy="377.9" r=".7" fill="#ffffff" />
+        <path d="M816 382 L819 385.5 L815.5 386" fill="none" stroke="#1c140f" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M808 391 Q813 392 817 390.5" fill="none" stroke="#1c140f" strokeWidth="1.7" strokeLinecap="round" />
+
+        {/* Spiky Brown Hair + Wind-Waving Strands */}
+        <g className="storyHairGroup">
+          <path
+            d="M794 378 Q792 365 801 359 L799 354 L808 357 L816 351 L819 357 Q832 359 833 374 L828 375 L825 368 L818 374 L813 367 L805 375 L800 370 L797 380 Z"
+            fill="#5b361e"
+            stroke="#1a110b"
+            strokeWidth="2.1"
+            strokeLinejoin="round"
+          />
+          <path d="M793 383 L791 391 L798 389 Z" fill="#5b361e" stroke="#1a110b" strokeWidth="1.7" strokeLinejoin="round" />
+          <path d="M803 360 Q813 356 822 361 Q814 363 803 360 Z" fill="#7c4d2e" opacity=".7" />
+          <path className="storyHairStrand storyHairStrandA" d="M801 366 Q793 364 789 371 Q797 371 802 370 Z" fill="#5b361e" stroke="#1a110b" strokeWidth="1.4" />
+          <path className="storyHairStrand storyHairStrandB" d="M812 357 Q807 350 799 355 Q807 359 814 359 Z" fill="#6b4024" stroke="#1a110b" strokeWidth="1.4" />
+          <path className="storyHairStrand storyHairStrandC" d="M824 367 Q833 365 836 373 Q829 373 824 372 Z" fill="#5b361e" stroke="#1a110b" strokeWidth="1.4" />
+        </g>
+      </g>
+    </>
+  );
+}
+
 const CONTACT_EMAIL = "shivrajkumar3699@gmail.com";
 
 export default function Home() {
@@ -430,36 +596,8 @@ export default function Home() {
             </g>
 
             <g className="storyCamper">
-              <ellipse cx="815" cy="573" rx="48" ry="8" fill="#102b25" opacity=".48" className="storyCamperCastShadow"/>
-              <path d="M792 475 832 475 835 516 830 568 811 568 808 526 803 568 783 568 784 523 781 495Z" fill="#8eb9d8" stroke="#527b9a" strokeWidth="3.2" strokeLinejoin="round"/>
-              <path d="M812 482 811 523M827 483 824 526M792 486 795 523" fill="none" stroke="#c6e0f1" strokeWidth="2.4" strokeLinecap="round" opacity=".85"/>
-              <path d="M783 568 803 568 805 576 776 576Q771 573 776 570Z" fill="#28312f" stroke="#161e1c" strokeWidth="2.5" strokeLinejoin="round"/>
-              <path d="M811 568 830 568 840 574Q843 578 835 578L809 576Z" fill="#28312f" stroke="#161e1c" strokeWidth="2.5" strokeLinejoin="round"/>
-              <path d="M789 405Q798 397 807 397L823 397Q833 400 839 411L832 432 831 480Q811 490 786 480L787 433 778 417Q781 409 789 405Z" fill="#f7f6f1" stroke="#b7b8b2" strokeWidth="3.1" strokeLinejoin="round"/>
-              <path d="M812 400 812 482" stroke="#242625" strokeWidth="2.8" strokeLinecap="round"/>
-              <path d="M789 412 798 427M834 412 825 428M792 451l10 6M824 455l7-5M798 477l9-3" fill="none" stroke="#d0d0c9" strokeWidth="2.2" strokeLinecap="round"/>
-              <path d="M781 414 770 433 778 441 790 425Z" fill="#f0efe9" stroke="#b7b8b2" strokeWidth="2.4" strokeLinejoin="round"/>
-              <path d="M832 413 844 430 836 438 826 425Z" fill="#f0efe9" stroke="#b7b8b2" strokeWidth="2.4" strokeLinejoin="round"/>
-              <path d="M774 428 778 434 785 429M833 428 838 433 842 428" fill="none" stroke="#c2c2bb" strokeWidth="3" strokeLinecap="round"/>
-              <path d="M780 430 767 447 785 455 799 444" fill="none" stroke="#c98e68" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round"/>
-              <path d="M785 455 797 449" fill="none" stroke="#c98e68" strokeWidth="9" strokeLinecap="round"/>
-              <path d="M834 430 848 447 831 456 819 448" fill="none" stroke="#c98e68" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round"/>
-              <path d="M831 456 819 450" fill="none" stroke="#c98e68" strokeWidth="9" strokeLinecap="round"/>
-              <path d="M791 440q-2 5 3 8M826 440q3 5-2 8" fill="none" stroke="#e7b58f" strokeWidth="2.5" strokeLinecap="round"/>
-              <g className="storyOmniWatch" transform="translate(787 453) rotate(-18)">
-                <rect x="-4" y="-8" width="8" height="16" rx="3" fill="#344b32"/>
-                <rect x="-6.5" y="-6.5" width="13" height="13" rx="4" fill="#202d25" stroke="#6f8a4a" strokeWidth="1.8"/>
-                <circle r="4.1" fill="#a5e34c" stroke="#d5f58c" strokeWidth="1.2"/>
-                <circle r="1.6" fill="#eaffbd"/>
-              </g>
-              <path d="M795 393 793 379Q795 363 811 363 827 364 829 380L824 395 814 391 807 397Z" fill="#30231f" stroke="#1b1917" strokeWidth="3" strokeLinejoin="round"/>
-              <ellipse cx="811" cy="384" rx="14" ry="17" fill="#c98e68" stroke="#875b43" strokeWidth="2.2"/>
-              <g className="storyHairGroup">
-                <path d="M797 380Q797 365 811 365 823 365 828 377L822 381 817 376 809 381 803 377 798 387Z" fill="#30231f"/>
-                <path className="storyHairStrand storyHairStrandA" d="M800 374 Q792 371 790 379 Q796 378 801 378 Z" fill="#30231f"/>
-                <path className="storyHairStrand storyHairStrandB" d="M811 366 Q806 359 799 365 Q807 368 814 368 Z" fill="#3a2b26"/>
-                <path className="storyHairStrand storyHairStrandC" d="M822 371 Q830 367 832 376 Q826 377 822 376 Z" fill="#30231f"/>
-              </g>
+              <ellipse cx="815" cy="574" rx="48" ry="8" fill="#102b25" opacity=".48" className="storyCamperCastShadow"/>
+              <BenCamperArtwork />
               <g className="storyLimeBag">
                 <ellipse cx="864" cy="572" rx="28" ry="5" fill="#142b24" opacity=".4"/>
                 <path d="M844 535Q844 529 851 527L874 527Q881 530 882 539L884 565Q883 570 877 571L850 571Q844 569 844 563Z" fill="#b5d934" stroke="#5d7620" strokeWidth="3" strokeLinejoin="round"/>
@@ -475,31 +613,8 @@ export default function Home() {
             {transitionPhase !== "idle" && (
               <g key={`tx-${transitionKey}`} className="storyTransitionStage" aria-hidden="true">
                 <g className="storyTransitionWalker">
-                  <ellipse cx="815" cy="573" rx="34" ry="7" fill="#102b25" opacity=".46" className="storyWalkerShadow"/>
-                  <g className="storyWalkerLegs">
-                    <path d="M792 475 832 475 833 516 828 568 812 568 809 525 803 568 785 568 785 523 782 495Z" fill="#8eb9d8" stroke="#527b9a" strokeWidth="3.2" strokeLinejoin="round"/>
-                    <path d="M785 568 803 568 805 576 778 576Q773 573 778 570Z" fill="#28312f" stroke="#161e1c" strokeWidth="2.4" strokeLinejoin="round"/>
-                    <path d="M812 568 828 568 838 574Q841 578 833 578L810 576Z" fill="#28312f" stroke="#161e1c" strokeWidth="2.4" strokeLinejoin="round"/>
-                  </g>
-                  <g className="storyWalkerTorso">
-                    <path d="M789 405Q798 397 807 397L823 397Q833 400 839 411L832 432 831 480Q811 490 786 480L787 433 778 417Q781 409 789 405Z" fill="#f7f6f1" stroke="#b7b8b2" strokeWidth="3.1" strokeLinejoin="round"/>
-                    <path d="M812 400 812 482" stroke="#242625" strokeWidth="2.8" strokeLinecap="round"/>
-                    <path d="M780 430 769 448 785 456 798 446" fill="none" stroke="#c98e68" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round"/>
-                    <g className="storyWalkerRightArm">
-                      <path d="M833 428 L849 446 L863 456" fill="none" stroke="#c98e68" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round"/>
-                      <g className="storyLighter" transform="translate(866 456)">
-                        <rect x="-4" y="-6" width="8" height="12" rx="1.5" fill="#d9dfe6" stroke="#394452" strokeWidth="1.5"/>
-                        <rect x="-3" y="-9" width="6" height="4" rx="1" fill="#8b98a6"/>
-                        <g className="storyLighterFlame">
-                          <path d="M0 -10 Q-5 -16 0 -24 Q5 -16 0 -10 Z" fill="#ff9f2e" stroke="#ff5e1a" strokeWidth="1"/>
-                          <path d="M0 -11 Q-2.5 -15 0 -19 Q2.5 -15 0 -11 Z" fill="#fff4a8"/>
-                          <circle cx="0" cy="-16" r="10" fill="#ffd25e" opacity=".32"/>
-                        </g>
-                      </g>
-                    </g>
-                    <ellipse cx="811" cy="384" rx="14" ry="17" fill="#c98e68" stroke="#875b43" strokeWidth="2.2"/>
-                    <path d="M797 380Q797 365 811 365 823 365 828 377L822 381 817 376 809 381 803 377 798 387Z" fill="#30231f"/>
-                  </g>
+                  <ellipse cx="815" cy="574" rx="34" ry="7" fill="#102b25" opacity=".46" className="storyWalkerShadow"/>
+                  <BenCamperArtwork withLighter={true} />
                 </g>
                 <g className="storyMorningGust">
                   <path d="M875 548 Q935 538 1005 550" fill="none" stroke="#d9f4ff" strokeWidth="3" strokeLinecap="round"/>
