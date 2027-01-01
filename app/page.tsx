@@ -4,11 +4,11 @@ import { useEffect, useRef, useState } from "react";
 const projects = [
   {
     number: "01",
-    name: "CAPTIFY",
-    type: "AI Caption Studio",
-    desc: "Turn speech into captions. Your videos. Captions, perfected.",
-    href: "https://captifyy.vercel.app",
-    className: "captify",
+    name: "INCOLOAD",
+    type: "4K Media & Audio Studio",
+    desc: "Download YouTube videos up to 4K, Instagram Reels, and crisp MP3 or WAV audio in a retro midnight terminal.",
+    href: "https://incoload.vercel.app",
+    className: "incoload",
   },
   {
     number: "02",
@@ -493,40 +493,57 @@ export default function Home() {
                 </div>
 
                 <div className="preview">
-                  {p.className === "captify" ? (
+                  {p.className === "incoload" ? (
                     <>
-                      <div className="capTop">CAPTIFY</div>
-                      <div className="capInterface">
-                        <div className="capMiniNav">
-                          <b>CAPTIFY</b>
-                          <span>AI Caption Studio</span>
+                      <div className="incMoon" aria-hidden="true" />
+                      <div className="incStar incStarOne" aria-hidden="true" />
+                      <div className="incStar incStarTwo" aria-hidden="true" />
+                      <div className="incTop">INCOLOAD</div>
+                      <div className="incInterface">
+                        <div className="incMiniNav">
+                          <b>INCOLOAD</b>
+                          <span>CRT-86 // 4K + Reels</span>
                           <em>●</em>
                         </div>
-                        <div className="capVideo">
-                          <div className="capScan" />
-                          <div className="capSubject">
-                            YOUR
+                        <div className="incScreen">
+                          <div className="incScan" />
+                          <div className="incCrest" aria-hidden="true">
+                            <svg viewBox="0 0 64 44" fill="none">
+                              <path d="M18 22L23 6L32 10L41 6L46 22Z" fill="#39ff14" />
+                              <path d="M8 24Q32 17 56 24Q32 21 8 24Z" fill="#39ff14" />
+                              <circle cx="23" cy="33" r="6.5" stroke="#39ff14" strokeWidth="2.6" />
+                              <circle cx="41" cy="33" r="6.5" stroke="#39ff14" strokeWidth="2.6" />
+                              <path
+                                d="M29.5 32.5Q32 30.5 34.5 32.5"
+                                stroke="#39ff14"
+                                strokeWidth="2.6"
+                                strokeLinecap="round"
+                              />
+                            </svg>
+                          </div>
+                          <div className="incSubject">
+                            MIDNIGHT
                             <br />
-                            <b>IDEAS.</b>
+                            <b>INCOLOAD.</b>
                           </div>
-                          <div className="capCaption">
-                            Turn long videos into <strong>captions.</strong>
+                          <div className="incCaption">
+                            Up to 4K YouTube, Reels &amp; <strong>MP3 / WAV.</strong>
                           </div>
-                          <div className="capControls">
-                            <span>▶</span>
+                          <div className="incControls">
+                            <span>&gt;_</span>
                             <i />
-                            <small>00:42</small>
+                            <small>4K READY</small>
                           </div>
                         </div>
-                        <div className="capCards">
-                          <span>Hindi</span>
-                          <span>English</span>
-                          <span className="active">Hinglish</span>
-                          <span>1080p</span>
+                        <div className="incCards">
+                          <span>4K UHD</span>
+                          <span>Reels</span>
+                          <span className="active">MP3</span>
+                          <span>WAV</span>
                         </div>
                       </div>
-                      <div className="capGlow" />
-                      <div className="capPill">Create captioned video&nbsp; →</div>
+                      <div className="incGlow" />
+                      <div className="incPill">Launch INCOLOAD&nbsp; →</div>
                     </>
                   ) : (
                     <>
