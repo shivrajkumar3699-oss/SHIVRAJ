@@ -27,16 +27,33 @@ export default function Home() {
   const [entered, setEntered] = useState(false);
   const [muted, setMuted] = useState(false);
   const [nightMode, setNightMode] = useState(false);
+  const [transitionPhase, setTransitionPhase] = useState<"idle" | "to-night" | "to-day">("idle");
+  const [transitionKey, setTransitionKey] = useState(0);
+  const transitionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("shivraj-portfolio-theme");
     if (savedTheme === "night") setNightMode(true);
+    return () => {
+      if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
+    };
   }, []);
 
   useEffect(() => {
     localStorage.setItem("shivraj-portfolio-theme", nightMode ? "night" : "day");
   }, [nightMode]);
+
+  const handleToggleTheme = () => {
+    const nextNight = !nightMode;
+    setNightMode(nextNight);
+    setTransitionPhase(nextNight ? "to-night" : "to-day");
+    setTransitionKey((k) => k + 1);
+    if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
+    transitionTimerRef.current = setTimeout(() => {
+      setTransitionPhase("idle");
+    }, 6000);
+  };
 
   useEffect(() => {
     const savedMuted = sessionStorage.getItem("shivraj-portfolio-muted") === "true";
@@ -118,7 +135,11 @@ export default function Home() {
   const particles = Array.from({ length: 52 }, (_, i) => i);
 
   return (
-    <main className={`${entered ? "siteEntered" : ""} ${nightMode ? "theme-night" : "theme-day"}`}>
+    <main
+      className={`${entered ? "siteEntered" : ""} ${nightMode ? "theme-night" : "theme-day"} ${
+        transitionPhase !== "idle" ? `story-transition story-${transitionPhase}` : ""
+      }`}
+    >
       <audio
         ref={audioRef}
         src="/melody.mp3"
@@ -200,7 +221,7 @@ export default function Home() {
       <button
         className={nightMode ? "themeToggle isNight" : "themeToggle"}
         type="button"
-        onClick={() => setNightMode((current) => !current)}
+        onClick={handleToggleTheme}
         aria-label={nightMode ? "Switch to day mode" : "Switch to night mode"}
         aria-pressed={nightMode}
         title={nightMode ? "Switch to day mode" : "Switch to night mode"}
@@ -259,22 +280,44 @@ export default function Home() {
             <linearGradient id="storyNearMountain" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0%" stopColor="#5b9c85"/><stop offset="100%" stopColor="#306b5a"/></linearGradient>
             <linearGradient id="storyPlateau" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#b2d87c"/><stop offset="42%" stopColor="#6da75c"/><stop offset="100%" stopColor="#315c49"/></linearGradient><linearGradient id="storyLake" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#b3e8f5" stopOpacity=".82"/><stop offset="100%" stopColor="#2787b4" stopOpacity=".16"/></linearGradient><linearGradient id="storyTentCanvas" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#fff0bd"/><stop offset="55%" stopColor="#e7bd78"/><stop offset="100%" stopColor="#b67a47"/></linearGradient><linearGradient id="storyTentWarm" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#ffdb8a" stopOpacity=".9"/><stop offset="100%" stopColor="#f47a27" stopOpacity=".15"/></linearGradient>
             <radialGradient id="storyMoonGlow"><stop offset="0%" stopColor="#fffdf0" stopOpacity=".9"/><stop offset="45%" stopColor="#d8e8ff" stopOpacity=".25"/><stop offset="100%" stopColor="#a8c7ff" stopOpacity="0"/></radialGradient>
+            <radialGradient id="storySunCorona"><stop offset="0%" stopColor="#fff8ba" stopOpacity=".85"/><stop offset="45%" stopColor="#ffe57f" stopOpacity=".3"/><stop offset="100%" stopColor="#ffd257" stopOpacity="0"/></radialGradient>
             <radialGradient id="storyFireGlow"><stop offset="0%" stopColor="#ffb34f" stopOpacity=".75"/><stop offset="100%" stopColor="#ff782f" stopOpacity="0"/></radialGradient>
+            <linearGradient id="storyShootGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="#ffffff" stopOpacity="1"/><stop offset="35%" stopColor="#dcebff" stopOpacity=".65"/><stop offset="100%" stopColor="#8ec0ff" stopOpacity="0"/></linearGradient>
           </defs>
           <g className="storyDayLayer">
             <rect width="1440" height="620" fill="url(#storyDaySky)"/>
-            <circle cx="1130" cy="110" r="105" fill="#fff4ba" opacity=".24" className="storySunHalo"/>
-            <circle cx="1130" cy="110" r="48" fill="#ffe17b" stroke="#f8c957" strokeWidth="3" className="storySunDisc"/>
-            <g className="storyDayClouds" fill="#fff7e8" opacity=".76"><path d="M-40 171c-7-30 17-51 46-45 15-37 67-43 91-7 36-8 62 20 48 52H-40Z"/><path d="M120 154c-5-22 12-39 34-36 10-29 53-33 70-5 30-6 48 21 36 43H120Z"/><path d="M420 95c-4-17 10-31 28-28 9-24 42-27 56-4 24-5 39 17 29 32H420Z"/><path d="M1110 218c-6-23 12-39 35-35 11-29 51-32 68-5 30-6 48 20 37 40H1110Z" opacity=".52"/></g><g className="storySunRays" transform="translate(1130 110)" stroke="#fff1ad" strokeWidth="4" strokeLinecap="round" opacity=".78">{Array.from({length:12},(_,i)=><path key={i} d="M0-54V-64" transform={`rotate(${i*30})`}/>)}</g>
+            <g className="storySunRig">
+              <circle cx="1130" cy="110" r="126" fill="url(#storySunCorona)" className="storySunHalo"/>
+              <g className="storySunRaysSpin">
+                {Array.from({length:12},(_,i)=>(
+                  <path key={`p-${i}`} className="storySunRayPrimary" d="M1130 46 L1126 24 L1130 14 L1134 24 Z" fill="#fff2ad" opacity=".82" transform={`rotate(${i*30} 1130 110)`}/>
+                ))}
+                {Array.from({length:12},(_,i)=>(
+                  <path key={`s-${i}`} className="storySunRaySecondary" d="M1130 48 L1128 33 L1130 27 L1132 33 Z" fill="#ffe688" opacity=".55" transform={`rotate(${i*30+15} 1130 110)`}/>
+                ))}
+              </g>
+              <circle cx="1130" cy="110" r="52" fill="#ffe885" stroke="#ffcf57" strokeWidth="3.5" className="storySunDisc"/>
+            </g>
+            <g className="storyDayClouds" fill="#fff7e8" opacity=".76"><path d="M-40 171c-7-30 17-51 46-45 15-37 67-43 91-7 36-8 62 20 48 52H-40Z"/><path d="M120 154c-5-22 12-39 34-36 10-29 53-33 70-5 30-6 48 21 36 43H120Z"/><path d="M420 95c-4-17 10-31 28-28 9-24 42-27 56-4 24-5 39 17 29 32H420Z"/><path d="M1110 218c-6-23 12-39 35-35 11-29 51-32 68-5 30-6 48 20 37 40H1110Z" opacity=".52"/></g>
           </g>
           <g className="storyNightLayer">
             <rect width="1440" height="620" fill="url(#storyNightSky)"/>
-            <circle cx="1128" cy="112" r="150" fill="url(#storyMoonGlow)" className="storyMoonAura"/>
-            <circle cx="1128" cy="112" r="53" fill="#f3f5ff" className="storyMoonDisc"/>
-            <g fill="#a9c8ff" opacity=".5"><circle cx="1110" cy="91" r="8"/><circle cx="1144" cy="124" r="12"/><circle cx="1139" cy="82" r="5"/><circle cx="1097" cy="127" r="4"/><circle cx="1161" cy="101" r="6"/><circle cx="1118" cy="145" r="3"/><circle cx="1089" cy="103" r="4"/></g><g className="storyMilkyWay" fill="#d9e8ff" opacity=".22">{Array.from({length:40},(_,i)=><circle key={i} cx={(i*89+170)%1430} cy={(i*47+28)%320} r={i%5===0?2:0.9}/>)}</g>
+            <g className="storyMilkyWay" fill="#d9e8ff" opacity=".22">{Array.from({length:40},(_,i)=><circle key={i} cx={(i*89+170)%1430} cy={(i*47+28)%320} r={i%5===0?2:0.9}/>)}</g>
             {Array.from({length: 64}, (_, i) => (
               <circle key={i} className="storyStar" cx={(i * 197 + 43) % 1430 + 5} cy={(i * 71 + 19) % 290 + 8} r={i % 7 === 0 ? 2.1 : 1.15} style={{ "--i": i } as React.CSSProperties} />
             ))}
+            <g className="storyShootingStarWrap" aria-hidden="true">
+              <g className="storyShootingStar">
+                <path d="M0 0 L150 0" stroke="url(#storyShootGrad)" strokeWidth="3.2" strokeLinecap="round" className="storyShootTrail"/>
+                <circle cx="0" cy="0" r="8" fill="#ffffff" opacity=".26" className="storyShootGlow"/>
+                <circle cx="0" cy="0" r="3" fill="#ffffff" className="storyShootCore"/>
+              </g>
+            </g>
+            <g className="storyMoonRig">
+              <circle cx="1128" cy="112" r="150" fill="url(#storyMoonGlow)" className="storyMoonAura"/>
+              <circle cx="1128" cy="112" r="53" fill="#f3f5ff" className="storyMoonDisc"/>
+              <g fill="#a9c8ff" opacity=".5"><circle cx="1110" cy="91" r="8"/><circle cx="1144" cy="124" r="12"/><circle cx="1139" cy="82" r="5"/><circle cx="1097" cy="127" r="4"/><circle cx="1161" cy="101" r="6"/><circle cx="1118" cy="145" r="3"/><circle cx="1089" cy="103" r="4"/></g>
+            </g>
           </g>
           <g className="storyMountains">
             <path d="M0 440 115 300 180 350 322 145 455 335 560 220 692 366 818 190 972 356 1095 245 1240 363 1360 285 1440 344V620H0Z" fill="url(#storyFarMountain)" stroke="#568d84" strokeWidth="4" strokeLinejoin="round"/><path d="m0 440 115-140 65 50 142-205 133 190 105-115 132 146 126-176 154 166 123-111 145 118 120-78 80 59-125-19-85-43-121 31-112-21-106 41-111-19-96 33-94-15-111 31-87-6-111 41Z" fill="#eaf6ff" opacity=".46"/><path d="m275 194 47-49 45 65-39-18-22 11-14-15-16 13ZM772 239l46-49 47 55-37-12-21 12-18-11-17 10ZM1055 279l40-34 44 52-35-14-20 12-13-11-16 8Z" fill="#f5fbff" opacity=".92"/>
@@ -289,12 +332,73 @@ export default function Home() {
             <g className="storyGrass" stroke="#d4e8a7" strokeWidth="3" strokeLinecap="round"><path d="m650 570 5-13m-5 13-8-8M720 594l2-14m0 14 9-9M1320 557l5-13m-5 13-8-8M1400 590l3-12"/></g>
           </g>
           <g className="storyBirds">
-            <g className="storyDayBird storyBirdOne" transform="translate(390 205)"><path d="M0 0 31-19 22-2 48-5 23 8 13 3 0 0Z" fill="#df514f" stroke="#7e373c" strokeWidth="3" strokeLinejoin="round"/><path d="m22-2 9-17 5 16" fill="#f68a78" stroke="#7e373c" strokeWidth="2"/></g>
-            <g className="storyDayBird storyBirdTwo" transform="translate(480 160) scale(.8)"><path d="M0 0 31-19 22-2 48-5 23 8 13 3 0 0Z" fill="#3279ce" stroke="#244e87" strokeWidth="3" strokeLinejoin="round"/><path d="m22-2 9-17 5 16" fill="#77c3f0" stroke="#244e87" strokeWidth="2"/></g>
-            <g className="storyDayBird storyBirdThree" transform="translate(545 224) scale(.65)"><path d="M0 0 31-19 22-2 48-5 23 8 13 3 0 0Z" fill="#e9a73b" stroke="#946226" strokeWidth="3" strokeLinejoin="round"/><path d="m22-2 9-17 5 16" fill="#ffe07a" stroke="#946226" strokeWidth="2"/></g>
+            <g className="storyBirdSlot storyBirdSlotOne">
+              <g transform="translate(395 206)">
+                <g className="storyDayBird storyBirdOne">
+                  <g className="birdWingBack"><path d="M6 -2 C13 -22, 27 -24, 34 -10 C24 -8, 16 -4, 11 0 Z" fill="#f58a76" stroke="#7e373c" strokeWidth="2.2" strokeLinejoin="round"/></g>
+                  <path d="M18 3 L38 7 L31 11 L16 6 Z" fill="#b83838" stroke="#7e373c" strokeWidth="2" strokeLinejoin="round"/>
+                  <path d="M-12 0 C-4 -7, 10 -6, 22 2 C13 8, -2 7, -12 0 Z" fill="#df514f" stroke="#7e373c" strokeWidth="2.4" strokeLinejoin="round"/>
+                  <path d="M-12 0 L-20 3 L-11 4 Z" fill="#f2a746" stroke="#7e373c" strokeWidth="1.5" strokeLinejoin="round"/>
+                  <circle cx="-7" cy="0" r="1.4" fill="#1e1b18"/>
+                  <g className="birdWingFront"><path d="M2 0 C9 -24, 26 -26, 31 -7 C21 -5, 13 -1, 7 3 Z" fill="#ef625b" stroke="#7e373c" strokeWidth="2.4" strokeLinejoin="round"/></g>
+                </g>
+              </g>
+            </g>
+            <g className="storyBirdSlot storyBirdSlotTwo">
+              <g transform="translate(486 160) scale(.84)">
+                <g className="storyDayBird storyBirdTwo">
+                  <g className="birdWingBack"><path d="M6 -2 C13 -22, 27 -24, 34 -10 C24 -8, 16 -4, 11 0 Z" fill="#82ccf5" stroke="#244e87" strokeWidth="2.2" strokeLinejoin="round"/></g>
+                  <path d="M18 3 L38 7 L31 11 L16 6 Z" fill="#235aa2" stroke="#244e87" strokeWidth="2" strokeLinejoin="round"/>
+                  <path d="M-12 0 C-4 -7, 10 -6, 22 2 C13 8, -2 7, -12 0 Z" fill="#3279ce" stroke="#244e87" strokeWidth="2.4" strokeLinejoin="round"/>
+                  <path d="M-12 0 L-20 3 L-11 4 Z" fill="#f2b84b" stroke="#244e87" strokeWidth="1.5" strokeLinejoin="round"/>
+                  <circle cx="-7" cy="0" r="1.4" fill="#162135"/>
+                  <g className="birdWingFront"><path d="M2 0 C9 -24, 26 -26, 31 -7 C21 -5, 13 -1, 7 3 Z" fill="#529ee5" stroke="#244e87" strokeWidth="2.4" strokeLinejoin="round"/></g>
+                </g>
+              </g>
+            </g>
+            <g className="storyBirdSlot storyBirdSlotThree">
+              <g transform="translate(550 226) scale(.72)">
+                <g className="storyDayBird storyBirdThree">
+                  <g className="birdWingBack"><path d="M6 -2 C13 -22, 27 -24, 34 -10 C24 -8, 16 -4, 11 0 Z" fill="#ffe58c" stroke="#946226" strokeWidth="2.2" strokeLinejoin="round"/></g>
+                  <path d="M18 3 L38 7 L31 11 L16 6 Z" fill="#cf8a25" stroke="#946226" strokeWidth="2" strokeLinejoin="round"/>
+                  <path d="M-12 0 C-4 -7, 10 -6, 22 2 C13 8, -2 7, -12 0 Z" fill="#e9a73b" stroke="#946226" strokeWidth="2.4" strokeLinejoin="round"/>
+                  <path d="M-12 0 L-20 3 L-11 4 Z" fill="#f6c95d" stroke="#946226" strokeWidth="1.5" strokeLinejoin="round"/>
+                  <circle cx="-7" cy="0" r="1.4" fill="#3a2812"/>
+                  <g className="birdWingFront"><path d="M2 0 C9 -24, 26 -26, 31 -7 C21 -5, 13 -1, 7 3 Z" fill="#f8c24e" stroke="#946226" strokeWidth="2.4" strokeLinejoin="round"/></g>
+                </g>
+              </g>
+            </g>
             <g className="storyOwls">
-              <g className="storyOwl storyOwlOne" transform="translate(380 188)"><path d="M-18-11-23-27-7-19Q0-23 7-19L23-27 18-9Q29 7 17 21Q0 34-17 21Q-29 7-18-11Z" fill="#66506c" stroke="#1c1934" strokeWidth="3"/><ellipse cx="-9" cy="2" rx="7" ry="8" fill="#f58d39"/><ellipse cx="9" cy="2" rx="7" ry="8" fill="#f58d39"/><circle cx="-9" cy="2" r="3.8" fill="#080b17"/><circle cx="9" cy="2" r="3.8" fill="#080b17"/><path d="m-4 12 4 5 4-5" fill="#f3b55b"/></g>
-              <g className="storyOwl storyOwlTwo" transform="translate(485 145) scale(.72)"><path d="M-18-11-23-27-7-19Q0-23 7-19L23-27 18-9Q29 7 17 21Q0 34-17 21Q-29 7-18-11Z" fill="#4d627f" stroke="#1c1934" strokeWidth="3"/><ellipse cx="-9" cy="2" rx="7" ry="8" fill="#ff9a36"/><ellipse cx="9" cy="2" rx="7" ry="8" fill="#ff9a36"/><circle cx="-9" cy="2" r="3.8" fill="#080b17"/><circle cx="9" cy="2" r="3.8" fill="#080b17"/><path d="m-4 12 4 5 4-5" fill="#f3b55b"/></g>
+              <g className="storyOwlSlot storyOwlSlotOne">
+                <g transform="translate(382 188)">
+                  <g className="storyOwl storyOwlOne">
+                    <g className="owlWingLeft"><path d="M-16 0 C-36 -18, -56 -12, -52 8 C-39 14, -25 12, -16 8 Z" fill="#594561" stroke="#1c1934" strokeWidth="2.5" strokeLinejoin="round"/><path d="M-24 2 L-45 2 M-23 7 L-42 9" stroke="#857091" strokeWidth="1.8" strokeLinecap="round"/></g>
+                    <g className="owlWingRight"><path d="M16 0 C36 -18, 56 -12, 52 8 C39 14, 25 12, 16 8 Z" fill="#594561" stroke="#1c1934" strokeWidth="2.5" strokeLinejoin="round"/><path d="M24 2 L45 2 M23 7 L42 9" stroke="#857091" strokeWidth="1.8" strokeLinecap="round"/></g>
+                    <path d="M-10 20 L-6 33 L0 26 L6 33 L10 20 Z" fill="#4f3c56" stroke="#1c1934" strokeWidth="2" strokeLinejoin="round"/>
+                    <path d="M-18-11-23-27-7-19Q0-23 7-19L23-27 18-9Q29 7 17 21Q0 34-17 21Q-29 7-18-11Z" fill="#66506c" stroke="#1c1934" strokeWidth="3"/>
+                    <ellipse cx="0" cy="14" rx="10" ry="9" fill="#7d6683" opacity=".45"/>
+                    <ellipse cx="-9" cy="2" rx="7" ry="8" fill="#f58d39"/><ellipse cx="9" cy="2" rx="7" ry="8" fill="#f58d39"/>
+                    <circle cx="-9" cy="2" r="3.8" fill="#080b17"/><circle cx="9" cy="2" r="3.8" fill="#080b17"/>
+                    <circle cx="-10.5" cy=".5" r="1.1" fill="#fff7e2"/><circle cx="7.5" cy=".5" r="1.1" fill="#fff7e2"/>
+                    <path d="m-4 12 4 5 4-5" fill="#f3b55b"/>
+                  </g>
+                </g>
+              </g>
+              <g className="storyOwlSlot storyOwlSlotTwo">
+                <g transform="translate(490 144) scale(.74)">
+                  <g className="storyOwl storyOwlTwo">
+                    <g className="owlWingLeft"><path d="M-16 0 C-36 -18, -56 -12, -52 8 C-39 14, -25 12, -16 8 Z" fill="#445873" stroke="#1c1934" strokeWidth="2.5" strokeLinejoin="round"/><path d="M-24 2 L-45 2 M-23 7 L-42 9" stroke="#6f87a6" strokeWidth="1.8" strokeLinecap="round"/></g>
+                    <g className="owlWingRight"><path d="M16 0 C36 -18, 56 -12, 52 8 C39 14, 25 12, 16 8 Z" fill="#445873" stroke="#1c1934" strokeWidth="2.5" strokeLinejoin="round"/><path d="M24 2 L45 2 M23 7 L42 9" stroke="#6f87a6" strokeWidth="1.8" strokeLinecap="round"/></g>
+                    <path d="M-10 20 L-6 33 L0 26 L6 33 L10 20 Z" fill="#3a4c63" stroke="#1c1934" strokeWidth="2" strokeLinejoin="round"/>
+                    <path d="M-18-11-23-27-7-19Q0-23 7-19L23-27 18-9Q29 7 17 21Q0 34-17 21Q-29 7-18-11Z" fill="#4d627f" stroke="#1c1934" strokeWidth="3"/>
+                    <ellipse cx="0" cy="14" rx="10" ry="9" fill="#687e9e" opacity=".42"/>
+                    <ellipse cx="-9" cy="2" rx="7" ry="8" fill="#ff9a36"/><ellipse cx="9" cy="2" rx="7" ry="8" fill="#ff9a36"/>
+                    <circle cx="-9" cy="2" r="3.8" fill="#080b17"/><circle cx="9" cy="2" r="3.8" fill="#080b17"/>
+                    <circle cx="-10.5" cy=".5" r="1.1" fill="#fff7e2"/><circle cx="7.5" cy=".5" r="1.1" fill="#fff7e2"/>
+                    <path d="m-4 12 4 5 4-5" fill="#f3b55b"/>
+                  </g>
+                </g>
+              </g>
             </g>
           </g>
           <g className="storyCamp">
@@ -322,7 +426,7 @@ export default function Home() {
                 <path d="M1117 524 1134 528 1141 536 1128 537 1114 531Z" fill="#0a111d"/>
                 <path d="M1097 526 1109 532 1119 531" fill="none" stroke="#273044" strokeWidth="2.5" strokeLinecap="round" opacity=".8"/>
               </g>
-              <g className="storyZzz" aria-hidden="true"><text x="1121" y="511">Z</text><text x="1140" y="488">z</text><text x="1157" y="466">z</text></g>
+              <g className="storyZzz" aria-hidden="true"><text x="1104" y="512">Z</text><text x="1110" y="512">z</text><text x="1106" y="512">z</text></g>
             </g>
 
             <g className="storyCamper">
@@ -350,7 +454,12 @@ export default function Home() {
               </g>
               <path d="M795 393 793 379Q795 363 811 363 827 364 829 380L824 395 814 391 807 397Z" fill="#30231f" stroke="#1b1917" strokeWidth="3" strokeLinejoin="round"/>
               <ellipse cx="811" cy="384" rx="14" ry="17" fill="#c98e68" stroke="#875b43" strokeWidth="2.2"/>
-              <path d="M797 380Q797 365 811 365 823 365 828 377L822 381 817 376 809 381 803 377 798 387Z" fill="#30231f"/>
+              <g className="storyHairGroup">
+                <path d="M797 380Q797 365 811 365 823 365 828 377L822 381 817 376 809 381 803 377 798 387Z" fill="#30231f"/>
+                <path className="storyHairStrand storyHairStrandA" d="M800 374 Q792 371 790 379 Q796 378 801 378 Z" fill="#30231f"/>
+                <path className="storyHairStrand storyHairStrandB" d="M811 366 Q806 359 799 365 Q807 368 814 368 Z" fill="#3a2b26"/>
+                <path className="storyHairStrand storyHairStrandC" d="M822 371 Q830 367 832 376 Q826 377 822 376 Z" fill="#30231f"/>
+              </g>
               <g className="storyLimeBag">
                 <ellipse cx="864" cy="572" rx="28" ry="5" fill="#142b24" opacity=".4"/>
                 <path d="M844 535Q844 529 851 527L874 527Q881 530 882 539L884 565Q883 570 877 571L850 571Q844 569 844 563Z" fill="#b5d934" stroke="#5d7620" strokeWidth="3" strokeLinejoin="round"/>
@@ -361,12 +470,55 @@ export default function Home() {
                 <path d="M846 541 841 549 843 560M880 541l5 8-2 10" fill="none" stroke="#758e28" strokeWidth="2.5" strokeLinecap="round"/>
               </g>
             </g>
+
+            {/* Animated actor visible only during Day<->Night 6s transitions */}
+            {transitionPhase !== "idle" && (
+              <g key={`tx-${transitionKey}`} className="storyTransitionStage" aria-hidden="true">
+                <g className="storyTransitionWalker">
+                  <ellipse cx="815" cy="573" rx="34" ry="7" fill="#102b25" opacity=".46" className="storyWalkerShadow"/>
+                  <g className="storyWalkerLegs">
+                    <path d="M792 475 832 475 833 516 828 568 812 568 809 525 803 568 785 568 785 523 782 495Z" fill="#8eb9d8" stroke="#527b9a" strokeWidth="3.2" strokeLinejoin="round"/>
+                    <path d="M785 568 803 568 805 576 778 576Q773 573 778 570Z" fill="#28312f" stroke="#161e1c" strokeWidth="2.4" strokeLinejoin="round"/>
+                    <path d="M812 568 828 568 838 574Q841 578 833 578L810 576Z" fill="#28312f" stroke="#161e1c" strokeWidth="2.4" strokeLinejoin="round"/>
+                  </g>
+                  <g className="storyWalkerTorso">
+                    <path d="M789 405Q798 397 807 397L823 397Q833 400 839 411L832 432 831 480Q811 490 786 480L787 433 778 417Q781 409 789 405Z" fill="#f7f6f1" stroke="#b7b8b2" strokeWidth="3.1" strokeLinejoin="round"/>
+                    <path d="M812 400 812 482" stroke="#242625" strokeWidth="2.8" strokeLinecap="round"/>
+                    <path d="M780 430 769 448 785 456 798 446" fill="none" stroke="#c98e68" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round"/>
+                    <g className="storyWalkerRightArm">
+                      <path d="M833 428 L849 446 L863 456" fill="none" stroke="#c98e68" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round"/>
+                      <g className="storyLighter" transform="translate(866 456)">
+                        <rect x="-4" y="-6" width="8" height="12" rx="1.5" fill="#d9dfe6" stroke="#394452" strokeWidth="1.5"/>
+                        <rect x="-3" y="-9" width="6" height="4" rx="1" fill="#8b98a6"/>
+                        <g className="storyLighterFlame">
+                          <path d="M0 -10 Q-5 -16 0 -24 Q5 -16 0 -10 Z" fill="#ff9f2e" stroke="#ff5e1a" strokeWidth="1"/>
+                          <path d="M0 -11 Q-2.5 -15 0 -19 Q2.5 -15 0 -11 Z" fill="#fff4a8"/>
+                          <circle cx="0" cy="-16" r="10" fill="#ffd25e" opacity=".32"/>
+                        </g>
+                      </g>
+                    </g>
+                    <ellipse cx="811" cy="384" rx="14" ry="17" fill="#c98e68" stroke="#875b43" strokeWidth="2.2"/>
+                    <path d="M797 380Q797 365 811 365 823 365 828 377L822 381 817 376 809 381 803 377 798 387Z" fill="#30231f"/>
+                  </g>
+                </g>
+                <g className="storyMorningGust">
+                  <path d="M875 548 Q935 538 1005 550" fill="none" stroke="#d9f4ff" strokeWidth="3" strokeLinecap="round"/>
+                  <path d="M895 562 Q955 554 1025 564" fill="none" stroke="#eefaff" strokeWidth="2.2" strokeLinecap="round"/>
+                </g>
+              </g>
+            )}
+
             <g className="storyFire">
-              <ellipse cx="978" cy="571" rx="104" ry="75" fill="url(#storyFireGlow)" className="storyFireLight"/><ellipse cx="978" cy="584" rx="57" ry="15" fill="#ffb95b" opacity=".2"/>
-              <path d="M948 580q-18-23 1-44 0 17 13 22-4-31 21-50 0 26 12 37 13 14-1 35Z" fill="#ff7a2f" stroke="#d94e25" strokeWidth="3" className="storyFlame storyFlameA"/>
-              <path d="M963 580q-7-17 7-29 1 12 9 15 9 6 2 14Z" fill="#ffe27b" className="storyFlame storyFlameB"/>
+              <ellipse cx="978" cy="571" rx="108" ry="76" fill="url(#storyFireGlow)" className="storyFireLight"/><ellipse cx="978" cy="584" rx="57" ry="15" fill="#ffb95b" opacity=".2"/>
+              <g className="storyFireFlames">
+                <path d="M948 580q-20-26 2-48 1 18 14 23-5-34 22-55 1 28 13 40 14 15-1 40Z" fill="#ff7426" stroke="#d94e25" strokeWidth="3" className="storyFlame storyFlameA"/>
+                <path d="M962 580q-9-20 8-34 2 14 10 17 10 7 2 17Z" fill="#ffe27b" className="storyFlame storyFlameB"/>
+                <path d="M971 580q-4-11 5-19 2 8 6 11 5 4 1 8Z" fill="#fff9cf" className="storyFlame storyFlameC"/>
+              </g>
               <path d="m943 585 57-13m-49-4 45 19" stroke="#644438" strokeWidth="8" strokeLinecap="round"/>
-              <circle cx="950" cy="548" r="3" fill="#ffcf6c" className="storyEmber"/><circle cx="1000" cy="535" r="2.5" fill="#ffcf6c" className="storyEmber storyEmberTwo"/>
+              <circle cx="950" cy="548" r="3" fill="#ffcf6c" className="storyEmber storyEmberOne"/>
+              <circle cx="1000" cy="535" r="2.5" fill="#ffcf6c" className="storyEmber storyEmberTwo"/>
+              <circle cx="976" cy="542" r="2.2" fill="#ffe48f" className="storyEmber storyEmberThree"/>
             </g>
             <g className="storyAshes" aria-hidden="true">
               <ellipse cx="978" cy="581" rx="48" ry="9" fill="#c7c0a9" opacity=".75"/>
@@ -377,6 +529,15 @@ export default function Home() {
               <circle cx="959" cy="580" r="2.5" fill="#d8d2c1" opacity=".8"/>
               <circle cx="990" cy="582" r="2" fill="#e0dac8" opacity=".8"/>
               <circle cx="1002" cy="576" r="1.5" fill="#d8d2c1" opacity=".8"/>
+              <g className="storyAshWind">
+                <circle className="storyAshParticle storyAshP1" cx="964" cy="573" r="2.3" fill="#dcd6c4"/>
+                <circle className="storyAshParticle storyAshP2" cx="978" cy="571" r="1.8" fill="#c9c3b1"/>
+                <circle className="storyAshParticle storyAshP3" cx="991" cy="574" r="2.1" fill="#e6e0cf"/>
+                <circle className="storyAshParticle storyAshP4" cx="970" cy="568" r="1.5" fill="#b7b1a0"/>
+                <circle className="storyAshParticle storyAshP5" cx="985" cy="570" r="1.9" fill="#d7d1bf"/>
+                <path className="storyAshWisp storyAshWisp1" d="M966 567 Q980 554 996 550" fill="none" stroke="#d8d4c8" strokeWidth="2" strokeLinecap="round"/>
+                <path className="storyAshWisp storyAshWisp2" d="M982 569 Q998 557 1014 553" fill="none" stroke="#ccc7ba" strokeWidth="1.6" strokeLinecap="round"/>
+              </g>
             </g>
           </g>
         </svg>

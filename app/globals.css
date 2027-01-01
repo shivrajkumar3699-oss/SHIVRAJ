@@ -850,14 +850,14 @@ footer{border-color:rgba(72,109,78,.2);color:#789078}
 .storyAshes{opacity:1;transition:opacity .8s}
 .storyAshes ellipse:first-child{filter:blur(1.2px)}
 .storyAshes path{stroke-linecap:round}
-.storyFire{opacity:0!important}
-.theme-night .storyFire{opacity:1!important}
+.storyFire{opacity:0}
+.theme-night .storyFire{opacity:1}
 .theme-day .storyAshes{opacity:1}
 .theme-night .storyAshes{opacity:0}
 .theme-day .storyCamper{opacity:1}
 .theme-night .storyCamper{opacity:0}
-.theme-day .storySleeperShadow,.theme-day .storySleeperHead,.theme-day .storySleeperBody,.theme-day .storySleeperLegs,.theme-day .storyZzz{opacity:0!important}
-.theme-night .storySleeperShadow,.theme-night .storySleeperHead,.theme-night .storySleeperBody,.theme-night .storySleeperLegs,.theme-night .storyZzz{opacity:1!important}
+.theme-day .storySleeperShadow,.theme-day .storySleeperHead,.theme-day .storySleeperBody,.theme-day .storySleeperLegs,.theme-day .storyZzz{opacity:0}
+.theme-night .storySleeperShadow,.theme-night .storySleeperHead,.theme-night .storySleeperBody,.theme-night .storySleeperLegs,.theme-night .storyZzz{opacity:1}
 @media (max-width: 640px){
   .storySunDisc{r:53px}
 }
@@ -943,22 +943,22 @@ footer{border-color:rgba(72,109,78,.2);color:#789078}
 /* Standing hiker character pass: clear silhouette, grounded pack, and a single animated landscape sun. */
 .dreamSun,.dreamHeroSun{display:none!important;visibility:hidden!important;opacity:0!important}
 .storyCamper{opacity:1;transform-origin:815px 570px;transition:opacity .7s,filter .7s}
-.theme-day .storyCamper{opacity:1!important}
-.theme-night .storyCamper{opacity:0!important;visibility:hidden}
+.theme-day .storyCamper{opacity:1}
+.theme-night .storyCamper{opacity:0;visibility:hidden}
 .storyCamperCastShadow{filter:blur(3.5px);opacity:.5}
 .storyLimeBag{filter:drop-shadow(0 3px 3px rgba(16,36,25,.22))}
 .storyOmniWatch{filter:drop-shadow(0 0 3px rgba(161,224,69,.4))}
 .storySleeper{opacity:0;transition:opacity .65s ease}
-.theme-day .storySleeper{opacity:0!important}
-.theme-night .storySleeper{opacity:1!important}
+.theme-day .storySleeper{opacity:0}
+.theme-night .storySleeper{opacity:1}
 .storyZzz{opacity:0;transition:opacity .5s}
-.theme-night .storyZzz{opacity:1!important}
-.theme-day .storyZzz{opacity:0!important}
+.theme-night .storyZzz{opacity:1}
+.theme-day .storyZzz{opacity:0}
 .storyZzz text{fill:#ffd77a;stroke:#ffb94d;stroke-width:.7;paint-order:stroke;filter:drop-shadow(0 0 5px rgba(255,182,77,.85));font-family:ui-rounded,system-ui,sans-serif;font-weight:800}
 .storySunDisc{transform-origin:1130px 110px;animation:storySunDrift 18s ease-in-out infinite alternate,storySunPulse 5s ease-in-out infinite alternate!important}
 .storySunRays{transform-origin:1130px 110px;animation:storyRayTurn 78s linear infinite!important}
 .storySunHalo{transform-origin:1130px 110px;animation:storyHaloBreathe 6s ease-in-out infinite alternate!important}
-.theme-night .storySunDisc,.theme-night .storySunHalo,.theme-night .storySunRays{opacity:0!important}
+.theme-night .storySunDisc,.theme-night .storySunHalo,.theme-night .storySunRays{opacity:0}
 @keyframes storySunPulse{from{filter:drop-shadow(0 0 10px rgba(255,219,105,.62))}to{filter:drop-shadow(0 0 21px rgba(255,219,105,.95))}}
 @media(max-width:700px){
  .storyCamper{transform-origin:815px 570px}
@@ -1014,4 +1014,392 @@ footer{border-color:rgba(72,109,78,.2);color:#789078}
 .storySunHalo{
   animation:storyHaloBreathe 6s ease-in-out infinite alternate!important;
   transform:none!important;
+}
+
+
+/* === Cinematic Day/Night Motion & 6s Story Choreography === */
+.storySunRig,.storyMoonRig{will-change:transform,opacity}
+.storySunRaysSpin{
+  transform-box:view-box!important;
+  transform-origin:1130px 110px!important;
+  animation:storySunSpin360 44s linear infinite!important;
+}
+.storySunRayPrimary{animation:storyRayShimmer 3.1s ease-in-out infinite alternate!important}
+.storySunRaySecondary{animation:storyRayShimmer 2.4s -1.2s ease-in-out infinite alternate!important}
+.storySunHalo{
+  transform-box:view-box!important;
+  transform-origin:1130px 110px!important;
+  animation:storySunCoronaPulse 4.6s ease-in-out infinite alternate!important;
+}
+.storySunDisc{
+  transform-box:view-box!important;
+  transform-origin:1130px 110px!important;
+  animation:storySunDiscGlow 4s ease-in-out infinite alternate!important;
+}
+
+/* Realistic Birds (flap + soar) */
+.storyDayBirdsGroup,.storyBirdSlot,.storyOwlSlot{will-change:transform,opacity}
+.storyDayBird{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:storyBirdGlide 6.8s ease-in-out infinite alternate!important;
+}
+.storyBirdTwo{animation-duration:8.2s!important;animation-delay:-2.5s!important}
+.storyBirdThree{animation-duration:6.1s!important;animation-delay:-1.3s!important}
+.birdWingFront{
+  transform-box:fill-box;
+  transform-origin:6px 14px;
+  animation:storyWingFlapFront .44s ease-in-out infinite alternate;
+}
+.birdWingBack{
+  transform-box:fill-box;
+  transform-origin:6px 14px;
+  animation:storyWingFlapBack .44s ease-in-out infinite alternate;
+}
+.storyBirdTwo .birdWingFront,.storyBirdTwo .birdWingBack{animation-duration:.52s;animation-delay:-.18s}
+.storyBirdThree .birdWingFront,.storyBirdThree .birdWingBack{animation-duration:.39s;animation-delay:-.31s}
+
+/* Realistic Night Owls (wing flap + glide) */
+.storyOwl{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:storyOwlCruise 6.4s ease-in-out infinite alternate!important;
+}
+.storyOwlTwo{animation-duration:7.8s!important;animation-delay:-2.7s!important}
+.owlWingLeft{
+  transform-box:fill-box;
+  transform-origin:right center;
+  animation:storyOwlWingLeft .7s ease-in-out infinite alternate;
+}
+.owlWingRight{
+  transform-box:fill-box;
+  transform-origin:left center;
+  animation:storyOwlWingRight .7s ease-in-out infinite alternate;
+}
+.storyOwlTwo .owlWingLeft,.storyOwlTwo .owlWingRight{animation-duration:.82s;animation-delay:-.35s}
+
+/* Wind-blown Daytime Ashes */
+.storyAshParticle,.storyAshWisp{opacity:0}
+.theme-day .storyAshParticle{animation:storyAshBlow 3.4s ease-out infinite}
+.theme-day .storyAshP2{animation-duration:4.1s;animation-delay:-1.1s}
+.theme-day .storyAshP3{animation-duration:3.7s;animation-delay:-2.2s}
+.theme-day .storyAshP4{animation-duration:4.4s;animation-delay:-.6s}
+.theme-day .storyAshP5{animation-duration:3.9s;animation-delay:-1.8s}
+.theme-day .storyAshWisp{animation:storyWispBlow 4.2s ease-out infinite}
+.theme-day .storyAshWisp2{animation-delay:-2.1s}
+
+/* Standing Boy Hair Waving in Breeze */
+.storyHairStrand{
+  transform-box:fill-box;
+  transform-origin:right center;
+  animation:storyHairBreeze 2.3s ease-in-out infinite alternate;
+}
+.storyHairStrandB{transform-origin:bottom center;animation-duration:2.7s;animation-delay:-.9s}
+.storyHairStrandC{transform-origin:left center;animation-duration:2.1s;animation-delay:-1.4s}
+
+/* Wind-Reactive Night Bonfire Flames */
+.storyFireFlames{
+  transform-box:fill-box;
+  transform-origin:bottom center;
+  animation:storyFireWindSway 2.4s ease-in-out infinite alternate;
+}
+.storyFlameA{transform-box:fill-box;transform-origin:bottom center;animation:storyFlameFlicker .52s ease-in-out infinite alternate!important}
+.storyFlameB{transform-box:fill-box;transform-origin:bottom center;animation:storyFlameFlicker .38s -.2s ease-in-out infinite alternate!important}
+.storyFlameC{transform-box:fill-box;transform-origin:bottom center;animation:storyFlameFlicker .31s -.1s ease-in-out infinite alternate!important}
+.storyEmberOne{animation:storyEmberWind 2s ease-out infinite!important}
+.storyEmberTwo{animation:storyEmberWind 2.3s -.9s ease-out infinite!important}
+.storyEmberThree{animation:storyEmberWind 1.8s -1.4s ease-out infinite!important}
+
+/* Glowing Tent Zzz rising smoothly and fading at tent peak height (y=378) */
+.storyZzz text{
+  fill:#ffe69b;
+  stroke:#ffbd4a;
+  stroke-width:.65;
+  paint-order:stroke;
+  filter:drop-shadow(0 0 8px rgba(255,221,120,.95)) drop-shadow(0 0 18px rgba(255,172,58,.7));
+  animation:storyZzzTentRise 4.2s ease-in-out infinite!important;
+}
+.storyZzz text:nth-child(2){animation-delay:-1.4s!important}
+.storyZzz text:nth-child(3){animation-delay:-2.8s!important}
+
+/* Night Shooting Star (glowing white, ~1.7s visible every 2.8s, right -> left) */
+.storyShootingStar{opacity:0}
+.theme-night .storyShootingStar{
+  animation:storyShootingStreak 2.8s linear infinite;
+}
+
+/* === Smooth 6-Second Day <-> Night Transition States === */
+.story-transition .storyDayLayer,
+.story-transition .storyNightLayer,
+.story-transition .storyMountains,
+.story-transition .storyPlateauLand,
+.story-transition .storyPines,
+.story-transition .storyTent{
+  transition-duration:5.6s!important;
+  transition-timing-function:cubic-bezier(.35,0,.25,1)!important;
+}
+
+/* Hide static camper & show animated walker during 6s transitions */
+.story-transition .storyCamper{opacity:0!important;visibility:hidden!important}
+.storyLighter,.storyLighterFlame,.storyMorningGust{opacity:0}
+
+/* --- DAY -> NIGHT (6.0s) --- */
+.story-to-night .storySunRig{animation:storySunExitLeft 2.8s cubic-bezier(.35,0,.7,1) forwards!important}
+.theme-night.story-to-night .storySunDisc,
+.theme-night.story-to-night .storySunHalo,
+.theme-night.story-to-night .storySunRaysSpin,
+.theme-night.story-to-night .storyDayBird{opacity:1!important}
+.story-to-night .storyDayLayer{animation:storyDayFadeOutToNight 5.8s ease-in-out forwards!important}
+.story-to-night .storyNightLayer{animation:storyNightFadeInFromDay 5.8s ease-in-out forwards!important}
+.story-to-night .storyMoonRig{animation:storyMoonEnterRight 3.4s 2.2s cubic-bezier(.18,.82,.26,1) both!important}
+
+.story-to-night .storyBirdSlotOne{animation:storyFlyToForest 2.4s .1s cubic-bezier(.35,.05,.65,.95) forwards!important}
+.story-to-night .storyBirdSlotTwo{animation:storyFlyToForest 2.5s .28s cubic-bezier(.35,.05,.65,.95) forwards!important}
+.story-to-night .storyBirdSlotThree{animation:storyFlyToForest 2.3s .42s cubic-bezier(.35,.05,.65,.95) forwards!important}
+.story-to-night .storyOwls{opacity:1!important}
+.story-to-night .storyOwlSlotOne{animation:storyOwlEmergeForest 2.8s 2.3s cubic-bezier(.18,.82,.28,1) both!important}
+.story-to-night .storyOwlSlotTwo{animation:storyOwlEmergeForest 2.9s 2.6s cubic-bezier(.18,.82,.28,1) both!important}
+
+.story-to-night .storyTransitionWalker{animation:storyWalkerToNight 6s ease-in-out forwards!important}
+.story-to-night .storyWalkerLegs{transform-box:fill-box;transform-origin:top center;animation:storyWalkStep .42s ease-in-out 11}
+.story-to-night .storyLighter{animation:storyLighterHold 6s linear forwards!important}
+.story-to-night .storyLighterFlame{animation:storyLighterSpark 6s linear forwards!important}
+.story-to-night .storyFire{animation:storyFireIgnite 6s ease-out forwards!important}
+.story-to-night .storyAshes{animation:storyAshesToFire 6s ease-out forwards!important}
+.story-to-night .storySleeper{animation:storySleeperEnter 6s ease-in-out forwards!important}
+.story-to-night .storyZzz{animation:storyZzzFadeIn 6s ease-in-out forwards!important}
+
+/* --- NIGHT -> DAY (6.0s) --- */
+.story-to-day .storyNightLayer{animation:storyNightFadeOutToDay 5.8s ease-in-out forwards!important}
+.story-to-day .storyDayLayer{animation:storyDayFadeInFromNight 5.8s ease-in-out forwards!important}
+.story-to-day .storyMoonRig{animation:storyMoonSinkBehindMountains 2.8s cubic-bezier(.4,0,.85,.8) forwards!important}
+.story-to-day .storySunRig{animation:storySunEnterRight 3.5s 2.1s cubic-bezier(.18,.82,.28,1) both!important}
+.story-to-day .storyDayBird{opacity:1!important}
+
+.story-to-day .storyOwls{animation:storyOwlsGroupOut 3.1s linear forwards!important}
+.story-to-day .storyOwlSlotOne{animation:storyOwlReturnForest 2.5s .15s cubic-bezier(.35,.05,.65,.95) forwards!important}
+.story-to-day .storyOwlSlotTwo{animation:storyOwlReturnForest 2.6s .32s cubic-bezier(.35,.05,.65,.95) forwards!important}
+.story-to-day .storyBirdSlotOne{animation:storyBirdsReturnForest 2.8s 2.3s cubic-bezier(.18,.82,.28,1) both!important}
+.story-to-day .storyBirdSlotTwo{animation:storyBirdsReturnForest 2.9s 2.55s cubic-bezier(.18,.82,.28,1) both!important}
+.story-to-day .storyBirdSlotThree{animation:storyBirdsReturnForest 2.7s 2.75s cubic-bezier(.18,.82,.28,1) both!important}
+
+.story-to-day .storyMorningGust{animation:storyWindExtinguishGust 6s ease-out forwards!important}
+.story-to-day .storyFire{animation:storyFireWindOut 6s ease-out forwards!important}
+.story-to-day .storyAshes{animation:storyAshesReturn 6s ease-out forwards!important}
+.story-to-day .storySleeper{animation:storySleeperWakeExit 6s ease-in-out forwards!important}
+.story-to-day .storyZzz{animation:storyZzzFadeOut 6s ease-out forwards!important}
+.story-to-day .storyTransitionWalker{animation:storyWalkerToDay 6s ease-in-out forwards!important}
+.story-to-day .storyWalkerLegs{transform-box:fill-box;transform-origin:top center;animation:storyWalkStep .42s 2.1s ease-in-out 9}
+
+/* === Keyframes === */
+@keyframes storySunSpin360{to{transform:rotate(360deg)}}
+@keyframes storyRayShimmer{from{opacity:.52}to{opacity:.95}}
+@keyframes storyNightFadeInFromDay{0%{opacity:0}100%{opacity:1}}
+@keyframes storyDayFadeInFromNight{0%{opacity:0}42%{opacity:.55}100%{opacity:1}}
+@keyframes storySunCoronaPulse{from{opacity:.42;transform:scale(.95)}to{opacity:.82;transform:scale(1.08)}}
+@keyframes storySunDiscGlow{from{filter:drop-shadow(0 0 14px rgba(255,218,95,.72))}to{filter:drop-shadow(0 0 28px rgba(255,228,122,1))}}
+
+@keyframes storyBirdGlide{
+  0%{transform:translate(-10px,6px) rotate(-4deg)}
+  50%{transform:translate(18px,-12px) rotate(3deg)}
+  100%{transform:translate(32px,4px) rotate(-2deg)}
+}
+@keyframes storyWingFlapFront{
+  from{transform:rotate(-24deg) scaleY(1)}
+  to{transform:rotate(26deg) scaleY(.55)}
+}
+@keyframes storyWingFlapBack{
+  from{transform:rotate(-16deg) scaleY(.95)}
+  to{transform:rotate(22deg) scaleY(.45)}
+}
+
+@keyframes storyOwlCruise{
+  0%{transform:translate(-8px,8px) rotate(-3deg)}
+  50%{transform:translate(14px,-11px) rotate(3deg)}
+  100%{transform:translate(26px,5px) rotate(-2deg)}
+}
+@keyframes storyOwlWingLeft{
+  from{transform:rotate(-16deg) scaleY(.95)}
+  to{transform:rotate(22deg) scaleY(.62)}
+}
+@keyframes storyOwlWingRight{
+  from{transform:rotate(16deg) scaleY(.95)}
+  to{transform:rotate(-22deg) scaleY(.62)}
+}
+
+@keyframes storyAshBlow{
+  0%{opacity:0;transform:translate(0,0) scale(.6)}
+  20%{opacity:.78}
+  70%{opacity:.52;transform:translate(46px,-34px) scale(1)}
+  100%{opacity:0;transform:translate(78px,-52px) scale(.4)}
+}
+@keyframes storyWispBlow{
+  0%{opacity:0;transform:translate(-8px,4px) scale(.75)}
+  28%{opacity:.46}
+  100%{opacity:0;transform:translate(56px,-34px) scale(1.2)}
+}
+@keyframes storyHairBreeze{
+  0%{transform:rotate(-4deg) skewX(-3deg)}
+  100%{transform:rotate(8deg) skewX(6deg)}
+}
+
+@keyframes storyFireWindSway{
+  0%{transform:skewX(-6deg) scaleY(.97)}
+  50%{transform:skewX(5deg) scaleY(1.03)}
+  100%{transform:skewX(-4deg) scaleY(.99)}
+}
+@keyframes storyFlameFlicker{
+  from{transform:scaleX(.92) scaleY(.94) rotate(-3deg)}
+  to{transform:scaleX(1.06) scaleY(1.08) rotate(4deg)}
+}
+@keyframes storyEmberWind{
+  0%{opacity:0;transform:translate(0,6px) scale(.7)}
+  22%{opacity:.95}
+  100%{opacity:0;transform:translate(24px,-46px) scale(.35)}
+}
+
+@keyframes storyZzzTentRise{
+  0%{opacity:0;transform:translate(0,0) scale(.52) rotate(-8deg)}
+  18%{opacity:.96;transform:translate(3px,-24px) scale(.84) rotate(-2deg)}
+  72%{opacity:.82;transform:translate(11px,-100px) scale(1.06) rotate(4deg)}
+  100%{opacity:0;transform:translate(16px,-134px) scale(1.16) rotate(8deg)}
+}
+
+@keyframes storyShootingStreak{
+  0%{opacity:0;transform:translate(1360px,64px) rotate(-10deg) scaleX(.55)}
+  6%{opacity:1;transform:translate(1240px,84px) rotate(-10deg) scaleX(1)}
+  56%{opacity:1;transform:translate(320px,225px) rotate(-10deg) scaleX(1.12)}
+  64%{opacity:0;transform:translate(200px,244px) rotate(-10deg) scaleX(.45)}
+  100%{opacity:0;transform:translate(200px,244px) rotate(-10deg) scaleX(.45)}
+}
+
+/* 6s Transition Keyframes */
+@keyframes storyDayFadeOutToNight{
+  0%{opacity:1}
+  42%{opacity:.68}
+  100%{opacity:0}
+}
+@keyframes storyNightFadeOutToDay{
+  0%{opacity:1}
+  48%{opacity:.55}
+  100%{opacity:0}
+}
+@keyframes storySunExitLeft{
+  0%{opacity:1;transform:translate(0,0)}
+  80%{opacity:.55}
+  100%{opacity:0;transform:translate(-1280px,42px)}
+}
+@keyframes storySunEnterRight{
+  0%{opacity:0;transform:translate(380px,95px)}
+  25%{opacity:.85}
+  100%{opacity:1;transform:translate(0,0)}
+}
+@keyframes storyMoonEnterRight{
+  0%{opacity:0;transform:translate(380px,55px)}
+  25%{opacity:.85}
+  100%{opacity:1;transform:translate(0,0)}
+}
+@keyframes storyMoonSinkBehindMountains{
+  0%{opacity:1;transform:translate(0,0)}
+  82%{opacity:.95;transform:translate(0,310px)}
+  100%{opacity:0;transform:translate(0,350px)}
+}
+
+@keyframes storyFlyToForest{
+  0%{opacity:1;transform:translate(0,0) scale(1)}
+  78%{opacity:1;transform:translate(760px,255px) scale(.62)}
+  100%{opacity:0;transform:translate(900px,305px) scale(.4)}
+}
+@keyframes storyBirdsReturnForest{
+  0%{opacity:0;transform:translate(900px,305px) scale(.4)}
+  20%{opacity:1}
+  100%{opacity:1;transform:translate(0,0) scale(1)}
+}
+@keyframes storyOwlEmergeForest{
+  0%{opacity:0;transform:translate(910px,315px) scale(.4)}
+  18%{opacity:1}
+  100%{opacity:1;transform:translate(0,0) scale(1)}
+}
+@keyframes storyOwlReturnForest{
+  0%{opacity:1;transform:translate(0,0) scale(1)}
+  78%{opacity:1;transform:translate(760px,265px) scale(.58)}
+  100%{opacity:0;transform:translate(910px,315px) scale(.4)}
+}
+@keyframes storyOwlsGroupOut{
+  0%,80%{opacity:1}
+  100%{opacity:0}
+}
+
+@keyframes storyWalkStep{
+  0%,100%{transform:rotate(-5deg)}
+  50%{transform:rotate(6deg)}
+}
+@keyframes storyWalkerToNight{
+  0%{opacity:1;transform:translate(0,0) scale(1)}
+  25%{opacity:1;transform:translate(106px,4px) rotate(6deg) scale(1)}
+  44%{opacity:1;transform:translate(106px,4px) rotate(6deg) scale(1)}
+  50%{opacity:1;transform:translate(115px,0) rotate(0deg) scale(1)}
+  76%{opacity:1;transform:translate(278px,-12px) scale(.86)}
+  85%,100%{opacity:0;transform:translate(292px,-16px) scale(.76)}
+}
+@keyframes storyLighterHold{
+  0%,18%{opacity:0}
+  23%,43%{opacity:1}
+  48%,100%{opacity:0}
+}
+@keyframes storyLighterSpark{
+  0%,25%{opacity:0;transform:scale(.4)}
+  30%,42%{opacity:1;transform:scale(1.1)}
+  46%,100%{opacity:0;transform:scale(.3)}
+}
+@keyframes storyFireIgnite{
+  0%,35%{opacity:0!important;transform:scale(.35);transform-box:fill-box;transform-origin:bottom center}
+  50%{opacity:1!important;transform:scale(1.06)}
+  100%{opacity:1!important;transform:scale(1)}
+}
+@keyframes storyAshesToFire{
+  0%,36%{opacity:1}
+  52%,100%{opacity:0}
+}
+@keyframes storySleeperEnter{
+  0%,77%{opacity:0!important}
+  90%,100%{opacity:1!important}
+}
+@keyframes storyZzzFadeIn{
+  0%,82%{opacity:0!important}
+  96%,100%{opacity:1!important}
+}
+
+@keyframes storyWindExtinguishGust{
+  0%,10%{opacity:0;transform:translateX(-40px)}
+  22%{opacity:.88}
+  42%{opacity:.65;transform:translateX(55px)}
+  52%,100%{opacity:0;transform:translateX(85px)}
+}
+@keyframes storyFireWindOut{
+  0%,18%{opacity:1!important;transform:scale(1);transform-box:fill-box;transform-origin:bottom center}
+  38%{opacity:.35!important;transform:skewX(16deg) scale(.55)}
+  48%,100%{opacity:0!important;transform:skewX(22deg) scale(.2)}
+}
+@keyframes storyAshesReturn{
+  0%,34%{opacity:0}
+  52%,100%{opacity:1}
+}
+@keyframes storySleeperWakeExit{
+  0%,24%{opacity:1!important}
+  36%,100%{opacity:0!important}
+}
+@keyframes storyZzzFadeOut{
+  0%,15%{opacity:1!important}
+  30%,100%{opacity:0!important}
+}
+@keyframes storyWalkerToDay{
+  0%,30%{opacity:0;transform:translate(285px,-14px) scale(.84)}
+  36%{opacity:1;transform:translate(274px,-12px) scale(.88)}
+  90%{opacity:1;transform:translate(0,0) scale(1)}
+  98%,100%{opacity:1;transform:translate(0,0) scale(1)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .storySunRaysSpin,.storySunRayPrimary,.storySunRaySecondary,.storyDayBird,.birdWingFront,.birdWingBack,.storyOwl,.owlWingLeft,.owlWingRight,.storyAshParticle,.storyAshWisp,.storyHairStrand,.storyFireFlames,.storyFlame,.storyEmber,.storyShootingStar{animation:none!important}
 }
