@@ -22,167 +22,155 @@ const projects = [
 
 function BenCamperArtwork({ withLighter = false }: { withLighter?: boolean }) {
   return (
-    <>
+    <g filter="url(#ben3dDepth)">
       <g className="storyWalkerLegs">
-        {/* Baggy Olive Cargo Pants */}
+        {/* Baggy 3D Olive Cargo Pants with inner-leg occlusion & sculpted cuffs */}
         <path
-          d="M789 476 L833 476 L837 567 L813 568 L810 519 L806 568 L784 567 Z"
-          fill="#5d613e"
-          stroke="#191713"
-          strokeWidth="2.4"
-          strokeLinejoin="round"
+          d="M788 476 L834 476 L838 566 Q825 570 813 567 L810 518 L806 567 Q794 570 783 566 Z"
+          fill="url(#ben3dPants)"
         />
-        <path d="M810 495 L810 520 M787 559 L805 560 M814 560 L835 559" stroke="#24231d" strokeWidth="1.8" strokeLinecap="round" />
-        {/* Side Cargo Pocket */}
-        <path
-          d="M786 504 L798 506 L798 531 L785 529 Z"
-          fill="#525636"
-          stroke="#191713"
-          strokeWidth="1.9"
-          strokeLinejoin="round"
-        />
-        <path d="M786 510 L798 512" stroke="#191713" strokeWidth="1.7" />
-        {/* Black & White Sneakers */}
-        <path
-          d="M784 567 L805 567 L806 575 Q791 577 776 575 Q773 570 784 567 Z"
-          fill="#151719"
-          stroke="#0d0e10"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        <path d="M784 568 L798 568 L795 574 L782 574 Z" fill="#f3f5f6" />
-        <path
-          d="M813 567 L836 567 L846 573 Q848 577 834 577 L812 576 Z"
-          fill="#151719"
-          stroke="#0d0e10"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        <path d="M818 567 L834 567 L840 573 L821 574 Z" fill="#f3f5f6" />
-        <path d="M824 567 L827 573 M830 567 L833 573" stroke="#151719" strokeWidth="1.9" />
+        {/* Inner thigh shadow seam & fabric folds */}
+        <path d="M810 492 L810 520 L805 567 L813 567 Z" fill="#2d301d" opacity=".42" />
+        <path d="M786 557 Q795 562 805 559 M814 559 Q825 563 836 557 M793 522 Q801 527 807 522 M814 524 Q823 529 832 522" fill="none" stroke="#313520" strokeWidth="2.2" strokeLinecap="round" opacity=".5" />
+        {/* Under-shirt waist shadow cast onto pants */}
+        <path d="M788 476 Q811 485 834 476 L834 484 Q811 491 788 484 Z" fill="#202414" opacity=".45" />
+        {/* Sculpted 3D Side Cargo Pocket + Drop Shadow */}
+        <path d="M786 504 L800 507 L800 534 L785 531 Z" fill="#222616" opacity=".32" />
+        <path d="M785 503 L798 505 L798 531 L784 528 Z" fill="url(#ben3dPocket)" />
+        <path d="M785 503 L798 505 L798 511 L785 509 Z" fill="#70754b" />
+        <path d="M785 509 L798 511" stroke="#363a22" strokeWidth="1.6" />
+
+        {/* 3D Chunky Black & White Sneakers */}
+        {/* Left Shoe */}
+        <path d="M783 566 L805 566 L806 575 Q791 578 776 575 Q773 569 783 566 Z" fill="url(#ben3dShoeDark)" />
+        <path d="M783 567 Q791 564 798 567 L796 573 L782 573 Z" fill="url(#ben3dShoeWhite)" />
+        <path d="M776 573 Q791 576 806 574" fill="none" stroke="#454a52" strokeWidth="1.1" opacity=".55" />
+        {/* Right Shoe */}
+        <path d="M813 566 L836 566 L846 573 Q848 577 834 577 L812 576 Z" fill="url(#ben3dShoeDark)" />
+        <path d="M817 566 Q826 564 834 567 L838 572 L819 573 Z" fill="url(#ben3dShoeWhite)" />
+        <path d="M823 566 L826 573 M829 566 L832 572" stroke="#181a1c" strokeWidth="1.8" />
+        <path d="M812 574 Q829 576 846 574" fill="none" stroke="#454a52" strokeWidth="1.1" opacity=".55" />
       </g>
 
       <g className="storyWalkerTorso">
-        {/* Right Arm (Viewer's Left) */}
+        {/* Right Arm (Viewer's Left) with Cylindrical 3D Shading & Soft Sculpted Hand */}
         <path
-          d="M788 411 L777 431 L775 466 L782 479 L786 467 L788 437"
-          fill="#efb88c"
-          stroke="#1c140f"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          d="M787 411 L777 431 L775 466 Q775 475 781 481 Q785 478 786 472 L786 467 L789 437 Z"
+          fill="url(#ben3dLimb)"
         />
-        <path d="M778 424 L789 431 L793 414 L786 406 Z" fill="#f3f5f6" stroke="#181614" strokeWidth="2.1" strokeLinejoin="round" />
-        <path d="M776 424 L789 432 L787 436 L774 428 Z" fill="#121315" />
+        <path d="M778 468 Q780 475 784 475" fill="none" stroke="#bd7a54" strokeWidth="1.2" strokeLinecap="round" opacity=".55" />
+        <path d="M777 423 L789 431 L793 414 L786 406 Z" fill="url(#ben3dShirt)" />
+        <path d="M775 423 L789 431 L787 436 L773 428 Z" fill="url(#ben3dStripe)" />
 
-        {/* Left Arm + Omnitrix (Viewer's Right) */}
+        {/* Left Arm + 3D Omnitrix (Viewer's Right) */}
         {withLighter ? (
           <g className="storyWalkerRightArm">
             <path
               d="M832 414 L848 441 L863 455"
               fill="none"
-              stroke="#efb88c"
+              stroke="url(#ben3dLimb)"
               strokeWidth="9.5"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            <path
-              d="M832 414 L848 441 L863 455"
-              fill="none"
-              stroke="#1c140f"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              opacity=".35"
-            />
             <g transform="translate(843 438) rotate(-25)">
-              <rect x="-5" y="-7" width="10" height="14" rx="3" fill="#25292b" stroke="#111" strokeWidth="1.4" />
-              <rect x="-6.5" y="-2" width="13" height="4" rx="1.5" fill="#dfe5e8" />
-              <circle r="3.4" fill="#67f03b" />
+              <rect x="-5.5" y="-7.5" width="11" height="15" rx="3.2" fill="url(#ben3dWatchBody)" />
+              <rect x="-7" y="-2.5" width="14" height="5" rx="1.6" fill="url(#ben3dShoeWhite)" />
+              <circle r="3.6" fill="url(#ben3dWatchDial)" />
             </g>
             <g className="storyLighter" transform="translate(866 456)">
-              <rect x="-4" y="-6" width="8" height="12" rx="1.5" fill="#d9dfe6" stroke="#394452" strokeWidth="1.5" />
-              <rect x="-3" y="-9" width="6" height="4" rx="1" fill="#8b98a6" />
+              <rect x="-4" y="-6" width="8" height="12" rx="1.5" fill="url(#ben3dShoeWhite)" stroke="#55616e" strokeWidth=".9" />
+              <rect x="-3" y="-9" width="6" height="4" rx="1" fill="#7c8a98" />
               <g className="storyLighterFlame">
-                <path d="M0 -10 Q-5 -16 0 -24 Q5 -16 0 -10 Z" fill="#ff9f2e" stroke="#ff5e1a" strokeWidth="1" />
+                <path d="M0 -10 Q-5 -16 0 -24 Q5 -16 0 -10 Z" fill="#ff9f2e" />
                 <path d="M0 -11 Q-2.5 -15 0 -19 Q2.5 -15 0 -11 Z" fill="#fff4a8" />
-                <circle cx="0" cy="-16" r="10" fill="#ffd25e" opacity=".32" />
+                <circle cx="0" cy="-16" r="10" fill="#ffd25e" opacity=".36" />
               </g>
             </g>
           </g>
         ) : (
           <g>
             <path
-              d="M830 412 L844 434 L846 466 L840 478 L835 466 L834 437"
-              fill="#efb88c"
-              stroke="#1c140f"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+              d="M830 412 L844 434 L846 465 Q846 474 840 480 Q836 477 835 471 L835 466 L833 437 Z"
+              fill="url(#ben3dLimb)"
             />
+            {/* Chunky 3D Beveled Omnitrix Watch */}
             <g className="storyOmniWatch" transform="translate(842 453) rotate(-14)">
-              <rect x="-5.5" y="-8.5" width="11" height="17" rx="3.2" fill="#262a2c" stroke="#101213" strokeWidth="1.6" />
-              <rect x="-7" y="-3" width="14" height="6" rx="1.5" fill="#dce2e6" stroke="#101213" strokeWidth="1.2" />
-              <rect x="-5" y="-5" width="10" height="10" rx="2.5" fill="#181b1d" />
-              <circle r="3.4" fill="#67f03b" stroke="#b9ff9e" strokeWidth="1" />
-              <circle r="1.4" fill="#ecffde" />
+              <rect x="-6.5" y="-9" width="13" height="18" rx="4" fill="#101415" opacity=".32" transform="translate(-1 1)" />
+              <rect x="-6" y="-9" width="12" height="18" rx="3.8" fill="url(#ben3dWatchBody)" />
+              <rect x="-7.5" y="-3.2" width="15" height="6.4" rx="2" fill="url(#ben3dShoeWhite)" />
+              <rect x="-5.2" y="-5.2" width="10.4" height="10.4" rx="3" fill="#1a1e20" />
+              <circle r="3.9" fill="url(#ben3dWatchDial)" />
+              <circle cx="-1" cy="-1" r="1.2" fill="#effff0" opacity=".9" />
             </g>
           </g>
         )}
 
-        {/* White Ringer Tee + Center Black Stripe */}
+        {/* 3D Sculpted White Ringer T-Shirt + Black Center Stripe + Underarm Shadows */}
         <path
-          d="M789 405 Q811 399 833 405 L836 432 L833 477 Q811 482 789 477 L786 432 Z"
-          fill="#f3f5f6"
-          stroke="#181614"
-          strokeWidth="2.3"
-          strokeLinejoin="round"
+          d="M788 405 Q811 398 834 405 L836 432 L834 477 Q811 482 788 477 L786 432 Z"
+          fill="url(#ben3dShirt)"
         />
-        <path d="M805 404 L817 404 L818 478 L804 478 Z" fill="#121315" />
-        <path d="M799 402 Q811 411 823 402" fill="none" stroke="#121315" strokeWidth="4.2" strokeLinecap="round" />
-        <path d="M829 406 L841 428 L830 434 L826 420 Z" fill="#f3f5f6" stroke="#181614" strokeWidth="2.1" strokeLinejoin="round" />
-        <path d="M830 431 L841 426 L843 430 L832 435 Z" fill="#121315" />
-        <path d="M792 465 L801 467 M821 462 L830 460" stroke="#9aa0a6" strokeWidth="1.4" strokeLinecap="round" />
+        {/* Soft cloth creases & side depth shadow */}
+        <path d="M788 406 L793 432 L792 477 L788 477 L786 432 Z" fill="#8b97a4" opacity=".35" />
+        <path d="M792 465 Q798 468 803 466 M820 462 Q826 460 832 458 M792 440 Q797 443 801 441" fill="none" stroke="#9aa5b0" strokeWidth="1.4" strokeLinecap="round" opacity=".6" />
+        {/* Center Black Stripe with soft 3D sheen */}
+        <path d="M805 404 L817 404 L818 478 Q811 480 804 478 Z" fill="url(#ben3dShirtStripe)" />
+        {/* 3D Collar Ring + Cast Neck Shadow */}
+        <path d="M799 402 Q811 413 823 402" fill="none" stroke="#181b1e" strokeWidth="4.5" strokeLinecap="round" />
+        <path d="M801 404 Q811 413 821 404" fill="none" stroke="#0d0f11" strokeWidth="1.4" opacity=".45" />
+        {/* Left Sleeve + Black Cuff */}
+        <path d="M829 406 L842 428 L831 434 L826 420 Z" fill="url(#ben3dShirt)" />
+        <path d="M830 430 L841 425 L843 430 L832 435 Z" fill="url(#ben3dStripe)" />
 
-        {/* Neck & Head */}
-        <path d="M806 394 L816 394 L817 404 L805 404 Z" fill="#d9966b" stroke="#1c140f" strokeWidth="1.9" />
-        <path d="M795 376 L787 374 L792 384 Z" fill="#efb88c" stroke="#1c140f" strokeWidth="1.9" strokeLinejoin="round" />
+        {/* 3D Neck + Chin Ambient Occlusion */}
+        <path d="M805 393 L817 393 L818 405 Q811 407 804 405 Z" fill="url(#ben3dLimb)" />
+        <path d="M805 394 Q811 402 817 394 L817 399 Q811 404 805 399 Z" fill="#9c5a37" opacity=".55" />
+
+        {/* Rounded 3D Ear + Detailed 3D Shaded Face */}
+        <ellipse cx="793" cy="381" rx="4.2" ry="5.5" fill="#d99469" />
+        <ellipse cx="793" cy="381" rx="2.2" ry="3.1" fill="#b47049" opacity=".55" />
         <path
-          d="M795 374 Q794 395 812 398 Q828 396 829 378 Q829 364 812 364 Q795 364 795 374 Z"
-          fill="#efb88c"
-          stroke="#1c140f"
-          strokeWidth="2.2"
+          d="M794 374 Q794 396 812 399 Q829 396 829 377 Q829 362 812 362 Q794 362 794 374 Z"
+          fill="url(#ben3dFace)"
         />
-        {/* Green Eyes, Brows & Determined Expression */}
-        <path d="M802 375 Q807 372 812 375 M817 375 Q822 372 827 374" fill="none" stroke="#1d130d" strokeWidth="2.2" strokeLinecap="round" />
-        <ellipse cx="807" cy="379" rx="3.4" ry="3.2" fill="#ffffff" stroke="#1c140f" strokeWidth="1.3" />
-        <ellipse cx="822" cy="379" rx="3.1" ry="3.1" fill="#ffffff" stroke="#1c140f" strokeWidth="1.3" />
-        <circle cx="807.5" cy="379" r="2.1" fill="#52bd39" />
-        <circle cx="822.5" cy="379" r="2.0" fill="#52bd39" />
-        <circle cx="807.5" cy="379" r="1.0" fill="#0d0f0d" />
-        <circle cx="822.5" cy="379" r="1.0" fill="#0d0f0d" />
-        <circle cx="806.5" cy="377.9" r=".7" fill="#ffffff" />
-        <circle cx="821.5" cy="377.9" r=".7" fill="#ffffff" />
-        <path d="M816 382 L819 385.5 L815.5 386" fill="none" stroke="#1c140f" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M808 391 Q813 392 817 390.5" fill="none" stroke="#1c140f" strokeWidth="1.7" strokeLinecap="round" />
+        {/* Forehead Shadow from Bangs + Cheekbone Depth */}
+        <path d="M795 375 Q811 369 828 375 L828 369 Q811 364 795 369 Z" fill="#a86440" opacity=".28" />
+        {/* Soft Nose Bridge + Nostril Shadow */}
+        <path d="M815 379 L818 385.5 L814.5 386.5" fill="none" stroke="#b6724c" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M816 385.5 Q818 387 820 385.5" fill="none" stroke="#8f5130" strokeWidth="1.1" strokeLinecap="round" />
+        {/* Expressive 3D Brows, Orbital Socket, Bright Green Irises & Specular */}
+        <ellipse cx="807" cy="379" rx="4.5" ry="4" fill="#c7835b" opacity=".25" />
+        <ellipse cx="822" cy="379" rx="4.2" ry="3.9" fill="#c7835b" opacity=".25" />
+        <path d="M801 374.5 Q807 371.5 812.5 375 M817 375 Q822.5 371.5 827.5 374" fill="none" stroke="#2c190d" strokeWidth="2.3" strokeLinecap="round" />
+        <ellipse cx="807" cy="379" rx="3.7" ry="3.4" fill="#f7fafc" />
+        <ellipse cx="822" cy="379" rx="3.4" ry="3.3" fill="#f7fafc" />
+        <path d="M803.2 377.5 Q807 374.8 810.8 377.5 M818.5 377.5 Q822 374.8 825.5 377.5" fill="none" stroke="#1d130d" strokeWidth="1.5" strokeLinecap="round" />
+        <circle cx="807.5" cy="379.2" r="2.2" fill="url(#ben3dEyeIris)" />
+        <circle cx="822.3" cy="379.2" r="2.1" fill="url(#ben3dEyeIris)" />
+        <circle cx="807.5" cy="379.2" r="1.05" fill="#0b0e0b" />
+        <circle cx="822.3" cy="379.2" r="1.05" fill="#0b0e0b" />
+        <circle cx="806.4" cy="378" r=".8" fill="#ffffff" />
+        <circle cx="821.2" cy="378" r=".8" fill="#ffffff" />
+        {/* Neutral Mouth + Soft Lower Lip Shadow */}
+        <path d="M808 391.2 Q813 392.2 817.5 390.5" fill="none" stroke="#7d4426" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M810 393.5 Q813 394.5 816 393.5" fill="none" stroke="#c37d57" strokeWidth="1.1" strokeLinecap="round" opacity=".6" />
 
-        {/* Spiky Brown Hair + Wind-Waving Strands */}
+        {/* Volumetric 3D Spiky Brown Hair + Specular Sheen + Wind-Waving Bangs */}
         <g className="storyHairGroup">
           <path
-            d="M794 378 Q792 365 801 359 L799 354 L808 357 L816 351 L819 357 Q832 359 833 374 L828 375 L825 368 L818 374 L813 367 L805 375 L800 370 L797 380 Z"
-            fill="#5b361e"
-            stroke="#1a110b"
-            strokeWidth="2.1"
-            strokeLinejoin="round"
+            d="M793 379 Q790 364 800 358 L798 351 L808 355 L817 348 L820 355 Q833 358 834 374 L828 375 L825 368 L818 374 L813 367 L805 375 L800 370 L796 380 Z"
+            fill="url(#ben3dHair)"
           />
-          <path d="M793 383 L791 391 L798 389 Z" fill="#5b361e" stroke="#1a110b" strokeWidth="1.7" strokeLinejoin="round" />
-          <path d="M803 360 Q813 356 822 361 Q814 363 803 360 Z" fill="#7c4d2e" opacity=".7" />
-          <path className="storyHairStrand storyHairStrandA" d="M801 366 Q793 364 789 371 Q797 371 802 370 Z" fill="#5b361e" stroke="#1a110b" strokeWidth="1.4" />
-          <path className="storyHairStrand storyHairStrandB" d="M812 357 Q807 350 799 355 Q807 359 814 359 Z" fill="#6b4024" stroke="#1a110b" strokeWidth="1.4" />
-          <path className="storyHairStrand storyHairStrandC" d="M824 367 Q833 365 836 373 Q829 373 824 372 Z" fill="#5b361e" stroke="#1a110b" strokeWidth="1.4" />
+          <path d="M792 383 L790 392 L798 389 Z" fill="#462815" />
+          {/* Glossy 3D crown highlight */}
+          <path d="M799 361 Q812 353 826 361 Q814 367 799 361 Z" fill="url(#ben3dHairSpec)" />
+          <path className="storyHairStrand storyHairStrandA" d="M801 366 Q793 364 789 371 Q797 371 802 370 Z" fill="url(#ben3dHair)" />
+          <path className="storyHairStrand storyHairStrandB" d="M812 357 Q807 350 799 355 Q807 359 814 359 Z" fill="#704328" />
+          <path className="storyHairStrand storyHairStrandC" d="M824 367 Q833 365 836 373 Q829 373 824 372 Z" fill="url(#ben3dHair)" />
         </g>
       </g>
-    </>
+    </g>
   );
 }
 
@@ -449,6 +437,21 @@ export default function Home() {
             <radialGradient id="storySunCorona"><stop offset="0%" stopColor="#fff8ba" stopOpacity=".85"/><stop offset="45%" stopColor="#ffe57f" stopOpacity=".3"/><stop offset="100%" stopColor="#ffd257" stopOpacity="0"/></radialGradient>
             <radialGradient id="storyFireGlow"><stop offset="0%" stopColor="#ffb34f" stopOpacity=".75"/><stop offset="100%" stopColor="#ff782f" stopOpacity="0"/></radialGradient>
             <linearGradient id="storyShootGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="#ffffff" stopOpacity="1"/><stop offset="35%" stopColor="#dcebff" stopOpacity=".65"/><stop offset="100%" stopColor="#8ec0ff" stopOpacity="0"/></linearGradient>
+            {/* 3D Volumetric Character PBR-style Gradients & Depth Shadow */}
+            <radialGradient id="ben3dFace" cx="68%" cy="32%" r="68%"><stop offset="0%" stopColor="#fce0c5"/><stop offset="55%" stopColor="#eeb588"/><stop offset="100%" stopColor="#b9754f"/></radialGradient>
+            <linearGradient id="ben3dLimb" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#f9d4b2"/><stop offset="55%" stopColor="#e8ab7f"/><stop offset="100%" stopColor="#b7724d"/></linearGradient>
+            <radialGradient id="ben3dHair" cx="62%" cy="24%" r="72%"><stop offset="0%" stopColor="#8e5838"/><stop offset="55%" stopColor="#5c361e"/><stop offset="100%" stopColor="#2e190c"/></radialGradient>
+            <linearGradient id="ben3dHairSpec" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#c48a62" stopOpacity=".7"/><stop offset="100%" stopColor="#8e5838" stopOpacity="0"/></linearGradient>
+            <linearGradient id="ben3dShirt" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#ffffff"/><stop offset="58%" stopColor="#e9eef2"/><stop offset="100%" stopColor="#9da9b5"/></linearGradient>
+            <linearGradient id="ben3dShirtStripe" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#3c4249"/><stop offset="55%" stopColor="#16191c"/><stop offset="100%" stopColor="#070809"/></linearGradient>
+            <linearGradient id="ben3dPants" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#7c8254"/><stop offset="52%" stopColor="#595e3a"/><stop offset="100%" stopColor="#31351f"/></linearGradient>
+            <linearGradient id="ben3dPocket" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#6c7148"/><stop offset="100%" stopColor="#3d4128"/></linearGradient>
+            <linearGradient id="ben3dWatchBody" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#545d63"/><stop offset="60%" stopColor="#252a2d"/><stop offset="100%" stopColor="#111314"/></linearGradient>
+            <radialGradient id="ben3dWatchDial" cx="38%" cy="35%" r="65%"><stop offset="0%" stopColor="#ccffb0"/><stop offset="45%" stopColor="#58ee2e"/><stop offset="100%" stopColor="#19780c"/></radialGradient>
+            <linearGradient id="ben3dShoeWhite" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#ffffff"/><stop offset="100%" stopColor="#b5bec7"/></linearGradient>
+            <linearGradient id="ben3dShoeDark" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#424850"/><stop offset="55%" stopColor="#1c1f22"/><stop offset="100%" stopColor="#0b0c0e"/></linearGradient>
+            <radialGradient id="ben3dEyeIris" cx="35%" cy="35%" r="65%"><stop offset="0%" stopColor="#85f55e"/><stop offset="60%" stopColor="#42b82a"/><stop offset="100%" stopColor="#1b5911"/></radialGradient>
+            <filter id="ben3dDepth" x="-18%" y="-18%" width="136%" height="136%"><feDropShadow dx="-2" dy="4" stdDeviation="2.6" floodColor="#091b14" floodOpacity=".36"/></filter>
           </defs>
           <g className="storyDayLayer">
             <rect width="1440" height="620" fill="url(#storyDaySky)"/>
