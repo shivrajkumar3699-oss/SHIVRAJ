@@ -436,7 +436,9 @@ export default function Home() {
             <radialGradient id="storyMoonGlow"><stop offset="0%" stopColor="#fffdf0" stopOpacity=".9"/><stop offset="45%" stopColor="#d8e8ff" stopOpacity=".25"/><stop offset="100%" stopColor="#a8c7ff" stopOpacity="0"/></radialGradient>
             <radialGradient id="storySunCorona"><stop offset="0%" stopColor="#fff8ba" stopOpacity=".85"/><stop offset="45%" stopColor="#ffe57f" stopOpacity=".3"/><stop offset="100%" stopColor="#ffd257" stopOpacity="0"/></radialGradient>
             <radialGradient id="storyFireGlow"><stop offset="0%" stopColor="#ffb34f" stopOpacity=".75"/><stop offset="100%" stopColor="#ff782f" stopOpacity="0"/></radialGradient>
-            <linearGradient id="storyShootGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="#ffffff" stopOpacity="1"/><stop offset="35%" stopColor="#dcebff" stopOpacity=".65"/><stop offset="100%" stopColor="#8ec0ff" stopOpacity="0"/></linearGradient>
+            <linearGradient id="storyShootGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="#ffffff" stopOpacity=".82"/><stop offset="35%" stopColor="#e2efff" stopOpacity=".46"/><stop offset="75%" stopColor="#b5d6ff" stopOpacity=".16"/><stop offset="100%" stopColor="#8ec0ff" stopOpacity="0"/></linearGradient>
+            <filter id="shootStarGlow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="4.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="shootTrailGlow" x="-40%" y="-200%" width="180%" height="500%"><feGaussianBlur stdDeviation="2.2" result="tblur"/><feMerge><feMergeNode in="tblur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
             {/* 3D Volumetric Character PBR-style Gradients & Depth Shadow */}
             <radialGradient id="ben3dFace" cx="68%" cy="32%" r="68%"><stop offset="0%" stopColor="#fce0c5"/><stop offset="55%" stopColor="#eeb588"/><stop offset="100%" stopColor="#b9754f"/></radialGradient>
             <linearGradient id="ben3dLimb" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#f9d4b2"/><stop offset="55%" stopColor="#e8ab7f"/><stop offset="100%" stopColor="#b7724d"/></linearGradient>
@@ -475,17 +477,20 @@ export default function Home() {
             {Array.from({length: 64}, (_, i) => (
               <circle key={i} className="storyStar" cx={(i * 197 + 43) % 1430 + 5} cy={(i * 71 + 19) % 290 + 8} r={i % 7 === 0 ? 2.1 : 1.15} style={{ "--i": i } as React.CSSProperties} />
             ))}
-            <g className="storyShootingStarWrap" aria-hidden="true">
-              <g className="storyShootingStar">
-                <path d="M0 0 L150 0" stroke="url(#storyShootGrad)" strokeWidth="3.2" strokeLinecap="round" className="storyShootTrail"/>
-                <circle cx="0" cy="0" r="8" fill="#ffffff" opacity=".26" className="storyShootGlow"/>
-                <circle cx="0" cy="0" r="3" fill="#ffffff" className="storyShootCore"/>
-              </g>
-            </g>
             <g className="storyMoonRig">
               <circle cx="1128" cy="112" r="150" fill="url(#storyMoonGlow)" className="storyMoonAura"/>
               <circle cx="1128" cy="112" r="53" fill="#f3f5ff" className="storyMoonDisc"/>
               <g fill="#a9c8ff" opacity=".5"><circle cx="1110" cy="91" r="8"/><circle cx="1144" cy="124" r="12"/><circle cx="1139" cy="82" r="5"/><circle cx="1097" cy="127" r="4"/><circle cx="1161" cy="101" r="6"/><circle cx="1118" cy="145" r="3"/><circle cx="1089" cy="103" r="4"/></g>
+            </g>
+            <g className="storyShootingStarWrap" aria-hidden="true">
+              <g className="storyShootingStar">
+                <path d="M0 -2.6 L195 0 L0 2.6 Z" fill="url(#storyShootGrad)" opacity=".72" filter="url(#shootTrailGlow)" className="storyShootTrail"/>
+                <g filter="url(#shootStarGlow)">
+                  <circle cx="0" cy="0" r="9.5" fill="#ffffff" opacity=".46" className="storyShootGlow"/>
+                  <path d="M0 -11 L2.4 -2.4 L11 0 L2.4 2.4 L0 11 L-2.4 2.4 L-11 0 L-2.4 -2.4 Z" fill="#ffffff"/>
+                  <circle cx="0" cy="0" r="4.2" fill="#ffffff" className="storyShootCore"/>
+                </g>
+              </g>
             </g>
           </g>
           <g className="storyMountains">

@@ -256,7 +256,7 @@ footer.isVisible{opacity:1;transform:none}
   .project:hover .projectVisual{transform:translateY(-7px) scale(1.004)}
 }
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
+  *:not(.storyLandscape):not(.storyLandscape *),*::before,*::after{
     animation-duration:.01ms!important;
     animation-iteration-count:1!important;
     scroll-behavior:auto!important;
@@ -615,7 +615,7 @@ footer{border-color:rgba(72,109,78,.2);color:#789078}
 @keyframes storyZzzFloat{0%{opacity:0;transform:translate(0,7px) scale(.8)}20%{opacity:1}100%{opacity:0;transform:translate(10px,-28px) scale(1.12)}}
 @keyframes storyGrassSway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
 @media(max-width:700px){.themeToggle{top:12px;right:12px;gap:7px;padding:6px 9px 6px 6px;font-size:10px}.themeToggleTrack{width:52px;height:28px}.themeToggleKnob{width:22px;height:22px}.themeToggle.isNight .themeToggleKnob{transform:translateX(24px)}.themeToggleSun,.themeToggleMoon{top:5px;width:17px;height:17px}.storyLandscape{height:84%;min-height:440px}.heroInner{padding-top:46px}.storyBirdOne{transform:translate(280px 205px) scale(.8)}.storyBirdTwo{transform:translate(360px 160px) scale(.65)}.storyBirdThree{transform:translate(410px 224px) scale(.55)}}
-@media(prefers-reduced-motion:reduce){.themeToggle,.themeToggle *,.storyLandscape *{animation:none!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){.themeToggle,.themeToggle *{animation:none!important;transition-duration:.01ms!important}}
 
 /* Interactive hand-drawn day/night world */
 .themeToggle{position:fixed;top:clamp(14px,2.3vw,26px);right:clamp(14px,2.3vw,28px);z-index:120;display:flex;align-items:center;gap:10px;border:1px solid rgba(58,88,68,.25);border-radius:999px;padding:7px 12px 7px 7px;background:rgba(255,250,226,.82);color:#244d3a;box-shadow:0 8px 30px rgba(35,65,48,.16),inset 0 1px 0 rgba(255,255,255,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);cursor:pointer;font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;transition:background .7s,border-color .7s,color .7s,box-shadow .7s,transform .35s}
@@ -703,7 +703,7 @@ footer{border-color:rgba(72,109,78,.2);color:#789078}
 @keyframes storyZzzFloat{0%{opacity:0;transform:translate(0,7px) scale(.8)}20%{opacity:1}100%{opacity:0;transform:translate(10px,-28px) scale(1.12)}}
 @keyframes storyGrassSway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
 @media(max-width:700px){.themeToggle{top:12px;right:12px;gap:7px;padding:6px 9px 6px 6px;font-size:10px}.themeToggleTrack{width:52px;height:28px}.themeToggleKnob{width:22px;height:22px}.themeToggle.isNight .themeToggleKnob{transform:translateX(24px)}.themeToggleSun,.themeToggleMoon{top:5px;width:17px;height:17px}.storyLandscape{height:84%;min-height:440px}.heroInner{padding-top:46px}}
-@media(prefers-reduced-motion:reduce){.themeToggle,.themeToggle *,.storyLandscape *{animation:none!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){.themeToggle,.themeToggle *{animation:none!important;transition-duration:.01ms!important}}
 
 
 /* Premium glass controls: luminous, tactile, and intentionally lightweight. */
@@ -838,8 +838,8 @@ footer{border-color:rgba(72,109,78,.2);color:#789078}
   .audioButton{width:52px;height:52px;right:16px;bottom:16px}
 }
 @media(prefers-reduced-motion:reduce){
-  .themeToggle,.themeToggle:before,.themeToggleTrack:after,.audioButton,.audioButton:before,.audioButtonAura,.storyZzz text{animation:none!important}
-  .themeToggle,.themeToggle *,.audioButton,.audioButton *,.storyLandscape *{transition-duration:.01ms!important}
+  .themeToggle,.themeToggle:before,.themeToggleTrack:after,.audioButton,.audioButton:before,.audioButtonAura{animation:none!important}
+  .themeToggle,.themeToggle *,.audioButton,.audioButton *{transition-duration:.01ms!important}
 }
 
 
@@ -913,7 +913,7 @@ footer{border-color:rgba(72,109,78,.2);color:#789078}
  .audioButton{top:12px;right:12px;bottom:auto;width:48px;height:48px}
  .storySunDisc{r:51px}
 }
-@media(prefers-reduced-motion:reduce){.storySunRays,.storyDayClouds,.storyMilkyWay,.storyOwl{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.storyDayClouds,.storyMilkyWay{animation:none!important}}
 
 
 /* Final character, tent, firelight and single-sun correction. */
@@ -937,7 +937,7 @@ footer{border-color:rgba(72,109,78,.2);color:#789078}
 .theme-night .storyTentCanvas{filter:brightness(.8)}
 @keyframes storySunDrift{0%{transform:translate(0,0)}50%{transform:translate(4px,-3px)}100%{transform:translate(-3px,2px)}}
 @keyframes storyHaloBreathe{from{opacity:.28;transform:scale(.96)}to{opacity:.52;transform:scale(1.05)}}
-@media(prefers-reduced-motion:reduce){.storySunDisc,.storySunHalo,.storySunRays{animation:none!important}}
+
 
 
 /* Standing hiker character pass: clear silhouette, grounded pack, and a single animated landscape sun. */
@@ -963,7 +963,7 @@ footer{border-color:rgba(72,109,78,.2);color:#789078}
 @media(max-width:700px){
  .storyCamper{transform-origin:815px 570px}
 }
-@media(prefers-reduced-motion:reduce){.storySunDisc,.storySunRays,.storySunHalo{animation:none!important}}
+
 
 
 /* Final polish: rays stay tight to the sun, audio control returns to bottom-right. */
@@ -1122,8 +1122,8 @@ footer{border-color:rgba(72,109,78,.2);color:#789078}
 .storyZzz text:nth-child(2){animation-delay:-1.4s!important}
 .storyZzz text:nth-child(3){animation-delay:-2.8s!important}
 
-/* Night Shooting Star (glowing white, ~1.7s visible every 2.8s, right -> left) */
-.storyShootingStar{opacity:0}
+/* Night Shooting Star (glowing white star + softer glowing trail, ~1.74s visible every 2.8s, right -> left) */
+.storyShootingStar{opacity:0;will-change:transform,opacity}
 .theme-night .storyShootingStar{
   animation:storyShootingStreak 2.8s linear infinite;
 }
@@ -1274,11 +1274,11 @@ footer{border-color:rgba(72,109,78,.2);color:#789078}
 }
 
 @keyframes storyShootingStreak{
-  0%{opacity:0;transform:translate(1360px,64px) rotate(-10deg) scaleX(.55)}
-  6%{opacity:1;transform:translate(1240px,84px) rotate(-10deg) scaleX(1)}
-  56%{opacity:1;transform:translate(320px,225px) rotate(-10deg) scaleX(1.12)}
-  64%{opacity:0;transform:translate(200px,244px) rotate(-10deg) scaleX(.45)}
-  100%{opacity:0;transform:translate(200px,244px) rotate(-10deg) scaleX(.45)}
+  0%{opacity:0;transform:translate(1090px,84px) rotate(-5deg) scale(.72)}
+  7%{opacity:1;transform:translate(1005px,91px) rotate(-5deg) scale(1)}
+  55%{opacity:1;transform:translate(360px,147px) rotate(-5deg) scale(1.04)}
+  62%{opacity:0;transform:translate(275px,154px) rotate(-5deg) scale(.62)}
+  100%{opacity:0;transform:translate(275px,154px) rotate(-5deg) scale(.62)}
 }
 
 /* 6s Transition Keyframes */
@@ -1408,5 +1408,5 @@ footer{border-color:rgba(72,109,78,.2);color:#789078}
 }
 
 @media(prefers-reduced-motion:reduce){
-  .storySunRaysSpin,.storySunRayPrimary,.storySunRaySecondary,.storyDayBird,.birdWingFront,.birdWingBack,.storyOwl,.owlWingLeft,.owlWingRight,.storyAshParticle,.storyAshWisp,.storyHairStrand,.storyFireFlames,.storyFlame,.storyEmber,.storyShootingStar{animation:none!important}
+  .storyDayClouds,.storyMilkyWay{animation:none!important}
 }
